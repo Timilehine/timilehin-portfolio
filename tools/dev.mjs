@@ -36,7 +36,7 @@ async function findFile(urlPath) {
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
-    if (url.pathname === '/api/contact') {
+    if (url.pathname.replace(/\/$/, '') === '/api/contact') {
       if (req.method !== 'POST') { res.writeHead(405, { allow: 'POST' }); return res.end(); }
       const chunks = [];
       for await (const c of req) chunks.push(c);
