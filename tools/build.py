@@ -17,7 +17,7 @@ DESC={
  '/':'Timilehin Olaitan: book, editorial and print designer in Lagos, Nigeria. 12 years of books, catalogues, packaging and brand print for clients on five continents.',
  '/work/':'Book, catalogue, brochure, packaging and brand identity projects by Timilehin Olaitan, for publishers, manufacturers and brands in the US, UK, Europe, Africa and the UAE.',
  '/about/':'About Timilehin Olaitan, a Lagos-based book and editorial designer with 12+ years in print and digital design, 2,000+ projects delivered and a Top 1% rating on Fiverr.',
- '/services/':'Book cover and interior design, magazines, catalogues, packaging, brand identity, pitch decks and social video, delivered as press-ready files for print and KDP.',
+ '/services/':'Book cover and interior design, magazines, catalogues, packaging, brand identity and pitch decks, delivered as press-ready files for print and KDP.',
  '/contact/':'Send a project brief or book a free 15-minute call on Zoom or Google Meet with Timilehin Olaitan, book, editorial and print designer.',
 }
 TITLES={
