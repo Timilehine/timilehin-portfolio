@@ -208,6 +208,12 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 .ct-note{font-size:13px;color:var(--ct-mut)}
 .ct-sent{display:none;padding:14px 16px;border-radius:calc(var(--ct-r) * .5);background:var(--ct-chip);font-size:14px}
 .ct-form.sent .ct-sent{display:block}
+.ct-err{display:none;padding:14px 16px;border-radius:calc(var(--ct-r) * .5);border:1px solid var(--ct-line);font-size:14px}
+.ct-err a{color:inherit;text-decoration:underline}
+.ct-form.failed .ct-err{display:block}
+.ct-form.sent .ct-actions,.ct-form.sent .ct-err{display:none}
+.ct-send[disabled]{opacity:.6;cursor:progress;transform:none}
+.ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ct-side{display:grid;gap:16px}
 .ct-lab{font-size:13px;color:var(--ct-mut)}
 .ct-mail{margin-top:10px;font-size:17px;font-weight:600;word-break:break-all}
@@ -267,8 +273,10 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <fieldset class="ct-set"><legend class="ct-q">Timeline</legend><div class="ct-chips"><label class="ct-chip"><input type="radio" name="time" value="12-hour express"><span>12-hour express</span></label><label class="ct-chip"><input type="radio" name="time" value="24-hour express"><span>24-hour express</span></label><label class="ct-chip"><input type="radio" name="time" value="2 – 3 days"><span>2 – 3 days</span></label><label class="ct-chip"><input type="radio" name="time" value="Within a week"><span>Within a week</span></label><label class="ct-chip"><input type="radio" name="time" value="Within a month"><span>Within a month</span></label><label class="ct-chip"><input type="radio" name="time" value="Flexible"><span>Flexible</span></label></div></fieldset>
 <div class="ct-field"><label for="ct-co">Company or publisher</label><input id="ct-co" name="company" type="text" placeholder="Company name"></div>
 </div></details>
-<div class="ct-actions"><button type="submit" class="ct-send">Send brief <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button><span class="ct-note">Opens your email app with the brief filled in.</span></div>
-<div class="ct-sent" role="status">Thanks! Your email app should now open with your brief. If it doesn’t, copy my address from the card on the right.</div>
+<div class="ct-actions"><button type="submit" class="ct-send">Send brief <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button><span class="ct-note">Goes straight to my inbox. I’ll reply by email.</span></div>
+<div class="ct-hp" aria-hidden="true"><label for="ct-gotcha">Leave this empty</label><input id="ct-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<div class="ct-sent" role="status" tabindex="-1">Thanks! Your brief has been sent. I’ll get back to you by email soon.</div>
+<div class="ct-err" role="alert">Sorry, your brief couldn’t be sent. Please try again, or <a class="ct-err-mail" href="mailto:olaitantimilehine1@gmail.com">email it to me instead</a>.</div>
 </form>
 <div class="ct-side">
 <div class="ct-card rv"><div class="ct-lab">Email me directly</div><div class="ct-mail">olaitantimilehine1@gmail.com</div><div class="ct-btns"><button type="button" class="ct-mini" data-copy="olaitantimilehine1@gmail.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="c1">Copy address</span><span class="c2">Copied</span></button><a href="mailto:olaitantimilehine1@gmail.com" class="ct-mini">Email me <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
@@ -484,11 +492,16 @@ class Component extends DCLogic {
 
   _ctInit() {
     const doc = document, win = window, EMAIL = 'olaitantimilehine1@gmail.com';
+    // Formspree endpoint for the project-brief form, e.g. 'https://formspree.io/f/abcdwxyz'.
+    // Leave empty to fall back to opening the visitor's email app.
+    const FORMSPREE = 'https://formspree.io/f/xppdvlzw';
     const stops = [];
     const form = doc.querySelector('.ct-form');
     if (form) {
+      let busy = false;
       const onSubmit = (e) => {
         e.preventDefault();
+        if (busy) return;
         if (form.reportValidity && !form.reportValidity()) return;
         const fd = new FormData(form);
         const need = fd.getAll('need').join(', ') || 'Not specified';
@@ -504,8 +517,39 @@ class Component extends DCLogic {
         ];
         const subject = 'Project brief: ' + need + (name ? ' — ' + name : '');
         const url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-        form.classList.add('sent');
-        try { win.top.location.href = url; } catch (err) { win.location.href = url; }
+        if (!FORMSPREE) {
+          form.classList.add('sent');
+          try { win.top.location.href = url; } catch (err) { win.location.href = url; }
+          return;
+        }
+        const btn = form.querySelector('.ct-send');
+        const label = btn ? btn.innerHTML : '';
+        const errMail = form.querySelector('.ct-err-mail');
+        if (errMail) errMail.href = url;
+        busy = true;
+        form.classList.remove('failed');
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        const payload = {
+          name: name,
+          email: (fd.get('email') || '').toString().trim(),
+          message: (fd.get('message') || '').toString().trim(),
+          need: need,
+          budget: (fd.get('budget') || 'Not specified').toString(),
+          timeline: (fd.get('time') || 'Not specified').toString(),
+          company: (fd.get('company') || '').toString().trim() || '—',
+          _subject: subject,
+          _gotcha: (fd.get('_gotcha') || '').toString()
+        };
+        fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+          .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); })
+          .then(() => {
+            form.reset();
+            form.classList.add('sent');
+            const ok = form.querySelector('.ct-sent');
+            if (ok && ok.focus) ok.focus();
+          })
+          .catch(() => { form.classList.add('failed'); })
+          .then(() => { busy = false; if (btn) { btn.disabled = false; btn.innerHTML = label; } });
       };
       form.addEventListener('submit', onSubmit);
       stops.push(() => form.removeEventListener('submit', onSubmit));
