@@ -28,6 +28,22 @@ TITLES={
  '/contact/':'Contact & Book a Free Call — Timilehin Olaitan',
 }
 assets=json.load(open(os.path.join(SRC,'assets.json')))  # id -> filename
+_ss=os.path.join(SRC,'srcset.json'); SRCSET=json.load(open(_ss)) if os.path.exists(_ss) else {}  # from tools/make_variants.py
+
+def responsive(h):
+    """srcset from high-quality variants (original stays the largest), lazy-load all but the first two images, async decode."""
+    n=[0]
+    def img(m):
+        tag=m.group(0); n[0]+=1
+        src=re.search(r'src="/assets/([^"]+)"',tag)
+        if src and src.group(1) in SRCSET and 'srcset=' not in tag:
+            r=SRCSET[src.group(1)]
+            ss=', '.join(f'/assets/v/{f} {w}w' for w,f in r['v'])+f', /assets/{src.group(1)} {r["w"]}w'
+            tag=tag.replace('<img ',f'<img srcset="{ss}" sizes="(max-width: 760px) 100vw, 1400px" ',1)
+        if 'decoding=' not in tag: tag=tag.replace('<img ','<img decoding="async" ',1)
+        if 'loading=' not in tag and n[0]>2: tag=tag.replace('<img ','<img loading="lazy" ',1)
+        return tag
+    return re.sub(r'<img\b[^>]*>',img,h)
 
 def fix_links(h):
     def link(m):
@@ -48,7 +64,7 @@ def convert(name,route):
     body=re.search(r'</helmet>(.*?)</x-dc>',s,re.S).group(1)
     js=re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>',s,re.S).group(1)
     assert '{{' not in body, (name, re.findall(r'\{\{[^}]*\}\}',body))
-    body=fix_links(body); helmet=fix_links(helmet)
+    body=responsive(fix_links(body)); helmet=fix_links(helmet)
     canon=SITE+route
     desc=DESC.get(route) or ''
     clean=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h))).strip()
@@ -102,13 +118,16 @@ def convert(name,route):
 <style>[hidden]{{display:none!important}}</style>
 {''.join('<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>' for d in ld)}
 {helmet}'''
-    script='<script>\n(function(){\n'+DCLOGIC+'\n'+js+'\nvar c=new Component();var go=function(){c.componentDidMount();if(c._render)c._render()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();\n</script>'
+    vidjs=("<script>(function(){var v=[].slice.call(document.querySelectorAll('video[autoplay]'));if(!v.length||!('IntersectionObserver' in window))return;"
+           "var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){});}else x.pause();});},{rootMargin:'200px 0px'});"
+           "v.forEach(function(x){io.observe(x);});})();</script>\n")
+    script=vidjs+'<script>\n(function(){\n'+DCLOGIC+'\n'+js+'\nvar c=new Component();var go=function(){c.componentDidMount();if(c._render)c._render()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();\n</script>'
     return f'<!doctype html>\n<html lang="en">\n<head>\n{head}\n</head>\n<body>\n{body}\n{script}\n</body>\n</html>\n'
 
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT+'/assets')
-    for f in os.listdir(ASSETS_SRC): shutil.copy(os.path.join(ASSETS_SRC,f),OUT+'/assets/'+f)
+    shutil.copytree(ASSETS_SRC,OUT+'/assets',dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT,'static','favicon.svg'),OUT)
     for n,route in ROUTES.items():
         html=convert(n,route)

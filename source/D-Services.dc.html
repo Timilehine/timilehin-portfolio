@@ -141,10 +141,10 @@ html.hc-cursor-on,html.hc-cursor-on *{cursor:none!important}
 html.hcjs .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 html.hcjs .rv.in{opacity:1;transform:none}
 html.hcjs .hc-w{opacity:.14}
-html.hcjs .hc-grow{width:56%;border-radius:60px}
+html.hcjs .hc-grow{clip-path:inset(0 22% round 60px)}
 html.hcjs .hc-strip.pinned{overflow:visible;scroll-snap-type:none;cursor:auto;will-change:transform}
 html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
-@media (prefers-reduced-motion: reduce){html.hcjs .rv{opacity:1;transform:none}html.hcjs .hc-w{opacity:1}html.hcjs .hc-grow{width:100%}}
+@media (prefers-reduced-motion: reduce){html.hcjs .rv{opacity:1;transform:none}html.hcjs .hc-w{opacity:1}html.hcjs .hc-grow{clip-path:none}}
 .hds-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.hds{display:flex;flex-direction:column;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:background .45s,color .45s,border-color .45s,transform .45s}.hds:hover{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:translateY(-6px)}.hds:hover .hd-label,.hds:hover .d,.hds:hover .meta{color:var(--ink)}.hds .im{aspect-ratio:16/9;overflow:hidden;background:var(--card2)}.hds .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.hds:hover .im img{transform:scale(1.05)}.hds .bd{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}.hds h2{margin:0;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.035em;text-transform:uppercase;line-height:1}.hds .d{margin:0;font-size:15px;line-height:1.6;color:var(--mut)}.hds .chips{display:flex;flex-wrap:wrap;gap:8px}.hds .chips span{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);transition:border-color .45s}.hds:hover .chips span{border-color:rgba(0,0,0,.25)}.hds .meta{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.hds:hover .meta{border-color:rgba(0,0,0,.2)}.hds:hover .hd-circ{background:var(--ink);color:var(--lime);border-color:var(--ink)}.hds-ex{font-size:13px;text-decoration:underline;text-underline-offset:3px}.hds-add{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}.hds-add b{display:block;font-family:Sora,sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em}.hds-add p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mut)}.hds-ind{display:flex;flex-wrap:wrap;gap:10px}.hds-ind span{font-family:Sora,sans-serif;font-size:clamp(17px,1.8vw,24px);padding:14px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:background .3s,color .3s}.hds-ind span:hover{background:var(--lime);color:var(--ink)}@media (max-width: 960px){.hds-grid{grid-template-columns:1fr}}.ind-mq{display:grid!important;justify-content:stretch!important;justify-items:start;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.ind-row{min-width:0;width:100%;overflow:hidden}.ind-track{display:flex;width:max-content;animation:indmq 70s linear infinite}.ind-row.rev .ind-track{animation-direction:reverse;animation-duration:80s}.ind-mq:hover .ind-track{animation-play-state:paused}.ind-track span{flex:0 0 auto;white-space:nowrap;margin-right:12px}@keyframes indmq{to{transform:translateX(-50%)}}@media (prefers-reduced-motion: reduce){.ind-row{overflow-x:auto}.ind-track{animation:none}}
 .tm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tm-gap,20px)}
 @media (max-width:760px){.tm-grid{grid-template-columns:1fr}}
@@ -287,28 +287,16 @@ class Component extends DCLogic {
     }
     const sizePin = () => { if (!pin) return; const st = pin.firstElementChild; pin.style.height = (strip.scrollWidth - win.innerWidth + win.innerHeight) + 'px'; if (st) st.style.top = Math.max(90, (win.innerHeight - st.offsetHeight) / 2 + 30) + 'px'; };
     sizePin();
-    // smooth scroll (eased wheel)
-    let target = win.scrollY, cur = win.scrollY, smoothing = false;
-    if (motion && fine) {
-      smoothing = true;
-      on(win, 'wheel', (e) => {
-        if (e.ctrlKey) return;
-        if (e.target && e.target.closest && e.target.closest('video, details[open] p')) return;
-        e.preventDefault();
-        const max = doc.documentElement.scrollHeight - win.innerHeight;
-        target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 32 : 1), 0, max);
-      }, { passive: false });
-      on(win, 'scroll', () => { if (Math.abs(win.scrollY - cur) > 2) { target = cur = win.scrollY; } });
-      on(doc, 'click', (e) => {
-        const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-        if (!a) return;
-        const id = a.getAttribute('href').slice(1);
-        const el = id === 'top' ? doc.body : doc.getElementById(id);
-        if (!el) return;
-        e.preventDefault();
-        target = id === 'top' ? 0 : clamp(el.getBoundingClientRect().top + win.scrollY - 90, 0, doc.documentElement.scrollHeight - win.innerHeight);
-      });
-    }
+    // native scrolling; same-page anchors glide with the browser's own smooth scroll
+    on(doc, 'click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id === 'top' ? doc.body : doc.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      win.scrollTo({ top: id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + win.scrollY - 90), behavior: reduce ? 'auto' : 'smooth' });
+    });
     const vh = () => win.innerHeight;
     const update = () => {
       const y = win.scrollY, h = vh();
@@ -316,14 +304,15 @@ class Component extends DCLogic {
       if (!motion) return;
       grows.forEach((g) => {
         const r = g.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > h + 50) return;
         const p = clamp((h - r.top) / (h * 0.85), 0, 1);
         const e2 = 1 - Math.pow(1 - p, 3);
-        g.style.width = (56 + 44 * e2) + '%';
-        g.style.borderRadius = (60 - 32 * e2) + 'px';
-        const img = g.querySelector('img'); if (img) img.style.transform = 'scale(' + (1.18 - 0.18 * e2) + ')';
+        g.style.clipPath = 'inset(0 ' + (22 * (1 - e2)).toFixed(2) + '% round ' + (60 - 32 * e2).toFixed(1) + 'px)';
+        const img = g.querySelector('img'); if (img) img.style.transform = 'scale(' + (1.18 - 0.18 * e2).toFixed(4) + ')';
       });
       stmts.forEach((s) => {
         const r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > h) return;
         const p = clamp((h * 0.85 - r.top) / (r.height + h * 0.35), 0, 1);
         const ws = s.querySelectorAll('.hc-w'); const n = ws.length;
         for (let i = 0; i < n; i++) ws[i].style.opacity = String(clamp(0.14 + (p * n - i) * 0.86, 0.14, 1));
@@ -335,16 +324,21 @@ class Component extends DCLogic {
         strip.style.transform = 'translate3d(' + (-p * Math.max(0, strip.scrollWidth - win.innerWidth)) + 'px,0,0)';
       }
     };
-    let raf = 0;
-    const loop = () => {
-      if (dot && ring) { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)' + (ring.classList.contains('is-down') ? ' scale(.85)' : ''); }
-      if (smoothing) {
-        cur += (target - cur) * 0.1;
-        if (Math.abs(target - cur) < 0.4) cur = target;
-        if (Math.abs(win.scrollY - cur) >= 0.5) win.scrollTo(0, cur);
-      }
-      update();
-      raf = win.requestAnimationFrame(loop);
+    // work only when something changes: scroll/resize for page effects, pointer movement for the cursor ring
+    let raf = 0, ringRaf = 0;
+    const onScroll = () => { if (!raf) raf = win.requestAnimationFrame(() => { raf = 0; update(); }); };
+    on(win, 'scroll', onScroll, { passive: true });
+    on(win, 'resize', onScroll);
+    update();
+    if (dot && ring) {
+      const ringStep = () => {
+        rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+        ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)' + (ring.classList.contains('is-down') ? ' scale(.85)' : '');
+        ringRaf = (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) ? win.requestAnimationFrame(ringStep) : 0;
+      };
+      const kick = () => { if (!ringRaf) ringRaf = win.requestAnimationFrame(ringStep); };
+      on(win, 'mousemove', kick, { passive: true }); on(win, 'mousedown', kick); on(win, 'mouseup', kick);
+    }
     };
     raf = win.requestAnimationFrame(loop);
     on(win, 'resize', sizePin);
@@ -355,7 +349,7 @@ class Component extends DCLogic {
       on(doc, 'keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; const sm = menu.querySelector('summary'); if (sm) sm.focus(); } });
     }
     if (this._ctInit) this._ctInit();
-    this._hcOff = () => { win.cancelAnimationFrame(raf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-cursor-on', 'hc-pinon'); };
+    this._hcOff = () => { win.cancelAnimationFrame(raf); win.cancelAnimationFrame(ringRaf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-cursor-on', 'hc-pinon'); };
   }
   componentWillUnmount() { if (this._hcOff) this._hcOff(); if (this._ctOff) this._ctOff(); }
 
