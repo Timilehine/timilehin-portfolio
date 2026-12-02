@@ -325,6 +325,12 @@ class Component extends DCLogic {
     };
     raf = win.requestAnimationFrame(loop);
     on(win, 'resize', sizePin);
+    // Mobile menu: close when tapping outside it or pressing Escape.
+    const menu = doc.querySelector('.hd-menu');
+    if (menu) {
+      on(doc, 'click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+      on(doc, 'keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; const sm = menu.querySelector('summary'); if (sm) sm.focus(); } });
+    }
     if (this._ctInit) this._ctInit();
     this._hcOff = () => { win.cancelAnimationFrame(raf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-cursor-on', 'hc-pinon'); };
   }

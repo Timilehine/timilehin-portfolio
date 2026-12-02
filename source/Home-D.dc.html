@@ -325,6 +325,12 @@ class Component extends DCLogic {
     };
     raf = win.requestAnimationFrame(loop);
     on(win, 'resize', sizePin);
+    // Mobile menu: close when tapping outside it or pressing Escape.
+    const menu = doc.querySelector('.hd-menu');
+    if (menu) {
+      on(doc, 'click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+      on(doc, 'keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; const sm = menu.querySelector('summary'); if (sm) sm.focus(); } });
+    }
     // Touch screens: a click listener makes mobile Safari apply :hover on tap, so a tapped service opens.
     doc.querySelectorAll('.hd-svc').forEach((el) => on(el, 'click', () => {}));
     if (this._ctInit) this._ctInit();
