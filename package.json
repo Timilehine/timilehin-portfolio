@@ -1,0 +1,12 @@
+{
+  "name": "timilehin-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "dev": "python3 tools/build.py && node tools/dev.mjs"
+  },
+  "dependencies": {
+    "resend": "^4.0.0"
+  }
+}

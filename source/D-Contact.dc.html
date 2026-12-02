@@ -213,6 +213,9 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 .ct-form.sent .ct-actions,.ct-form.sent .ct-err{display:none}
 .ct-send[disabled]{opacity:.6;cursor:progress;transform:none}
 .ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-form{--ct-bad:color-mix(in srgb,#E5484D 78%,currentColor)}
+.ct-field .ct-ferr{display:none;color:var(--ct-bad);font-size:12.5px;font-weight:500}.ct-field .ct-ferr.on{display:block}
+.ct-field [aria-invalid="true"],.ct-field [aria-invalid="true"]:focus{border-color:var(--ct-bad)}
 .ct-side{display:grid;gap:16px}
 .ct-lab{font-size:13px;color:var(--ct-mut)}
 .ct-mail{margin-top:10px;font-size:17px;font-weight:600;word-break:break-all}
@@ -262,19 +265,19 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 </section>
 <section class="hd-wrap"><div id="brief" class="ct-grid">
 <div class="ct-main">
-<form class="ct-card ct-form rv " autocomplete="on">
+<form class="ct-card ct-form rv " autocomplete="on" novalidate>
 <div class="ct-field"><span class="ct-flab" id="ct-need-l">What do you need? <em>(choose all that apply)</em></span><details class="ct-dd"><summary aria-labelledby="ct-need-l"><span class="ct-dd-val is-ph" data-ph="Select one or more">Select one or more</span><i aria-hidden="true"></i></summary><div class="ct-dd-menu" role="group" aria-labelledby="ct-need-l"><label class="ct-dd-opt"><input type="checkbox" name="need" value="Book cover"><span>Book cover</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Book interior & typesetting"><span>Book interior & typesetting</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Magazine or annual report"><span>Magazine or annual report</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Catalogue or brochure"><span>Catalogue or brochure</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Packaging & labels"><span>Packaging & labels</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Brand & stationery"><span>Brand & stationery</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Pitch deck or company profile"><span>Pitch deck or company profile</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></div></details></div>
-<div class="ct-row2"><div class="ct-field"><label for="ct-name">Your name</label><input id="ct-name" name="name" type="text" required placeholder="Jane Doe"></div><div class="ct-field"><label for="ct-mail">Your email</label><input id="ct-mail" name="email" type="email" required placeholder="jane@company.com"></div></div>
-<div class="ct-field"><label for="ct-msg">A few words about the project</label><textarea id="ct-msg" name="message" rows="3" required placeholder="What are you making, rough size or page count, and any deadline."></textarea></div>
+<div class="ct-row2"><div class="ct-field"><label for="ct-name">Your name</label><input id="ct-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Jane Doe" aria-describedby="ct-name-e"><small class="ct-ferr" id="ct-name-e"></small></div><div class="ct-field"><label for="ct-mail">Your email</label><input id="ct-mail" name="email" type="email" required autocomplete="email" placeholder="jane@company.com" aria-describedby="ct-mail-e"><small class="ct-ferr" id="ct-mail-e"></small></div></div>
+<div class="ct-field"><label for="ct-msg">A few words about the project</label><textarea id="ct-msg" name="message" rows="3" required placeholder="What are you making, rough size or page count, and any deadline." aria-describedby="ct-msg-e"></textarea><small class="ct-ferr" id="ct-msg-e"></small></div>
 <details class="ct-more"><summary><i aria-hidden="true"></i>Add budget, timeline &amp; company <em>(optional)</em></summary><div class="ct-more-in">
 <fieldset class="ct-set"><legend class="ct-q">Budget</legend><div class="ct-chips"><label class="ct-chip"><input type="radio" name="budget" value="Less than $50"><span>Less than $50</span></label><label class="ct-chip"><input type="radio" name="budget" value="$50 – $100"><span>$50 – $100</span></label><label class="ct-chip"><input type="radio" name="budget" value="$100 – $500"><span>$100 – $500</span></label><label class="ct-chip"><input type="radio" name="budget" value="$500 – $1,500"><span>$500 – $1,500</span></label><label class="ct-chip"><input type="radio" name="budget" value="$1,500+"><span>$1,500+</span></label><label class="ct-chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
 <fieldset class="ct-set"><legend class="ct-q">Timeline</legend><div class="ct-chips"><label class="ct-chip"><input type="radio" name="time" value="12-hour express"><span>12-hour express</span></label><label class="ct-chip"><input type="radio" name="time" value="24-hour express"><span>24-hour express</span></label><label class="ct-chip"><input type="radio" name="time" value="2 – 3 days"><span>2 – 3 days</span></label><label class="ct-chip"><input type="radio" name="time" value="Within a week"><span>Within a week</span></label><label class="ct-chip"><input type="radio" name="time" value="Within a month"><span>Within a month</span></label><label class="ct-chip"><input type="radio" name="time" value="Flexible"><span>Flexible</span></label></div></fieldset>
-<div class="ct-field"><label for="ct-co">Company or publisher</label><input id="ct-co" name="company" type="text" placeholder="Company name"></div>
+<div class="ct-field"><label for="ct-co">Company or publisher</label><input id="ct-co" name="organisation" type="text" autocomplete="organization" placeholder="Company name"></div>
 </div></details>
+<div class="ct-hp" aria-hidden="true"><label for="ct-gotcha">Leave this empty</label><input id="ct-gotcha" type="text" name="company" tabindex="-1" autocomplete="off"></div>
+<div class="ct-err" role="alert"><span class="ct-err-txt">Sorry, your brief couldn’t be sent.</span> Please try again, or <a class="ct-err-mail" href="mailto:olaitantimilehine1@gmail.com">email it to me instead</a>.</div>
 <div class="ct-actions"><button type="submit" class="ct-send">Send brief <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button><span class="ct-note">Goes straight to my inbox. I’ll reply by email.</span></div>
-<div class="ct-hp" aria-hidden="true"><label for="ct-gotcha">Leave this empty</label><input id="ct-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <div class="ct-sent" role="status" tabindex="-1">Thanks! Your brief has been sent. I’ll get back to you by email soon.</div>
-<div class="ct-err" role="alert">Sorry, your brief couldn’t be sent. Please try again, or <a class="ct-err-mail" href="mailto:olaitantimilehine1@gmail.com">email it to me instead</a>.</div>
 </form>
 <div id="call" class="ct-card ct-call rv">
 <div class="ct-call-s"><span class="ct-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>Free · 15 min · Zoom or Google Meet</span><span class="ct-call-st"><b>Prefer to talk it through?</b> Book a free 15-minute project call.</span><a class="ct-call-go" href="https://calendly.com/olaitantimilehine1/15min" target="_blank" rel="noopener" data-cly>Choose a time <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
@@ -440,64 +443,82 @@ class Component extends DCLogic {
 
   _ctInit() {
     const doc = document, win = window, EMAIL = 'olaitantimilehine1@gmail.com';
-    // Formspree endpoint for the project-brief form, e.g. 'https://formspree.io/f/abcdwxyz'.
-    // Leave empty to fall back to opening the visitor's email app.
-    const FORMSPREE = 'https://formspree.io/f/xppdvlzw';
+    // Contact form posts JSON to the Vercel Function at /api/contact (sends via Resend).
+    const ENDPOINT = '/api/contact';
     const stops = [];
     const form = doc.querySelector('.ct-form');
     if (form) {
       let busy = false;
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const FIELDS = { name: 'ct-name', email: 'ct-mail', message: 'ct-msg' };
+      const setErr = (key, msg) => {
+        const input = doc.getElementById(FIELDS[key]);
+        const out = doc.getElementById(FIELDS[key] + '-e');
+        if (!input || !out) return;
+        out.textContent = msg || '';
+        out.classList.toggle('on', !!msg);
+        if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      };
+      const clearErrs = () => Object.keys(FIELDS).forEach((k) => setErr(k, ''));
+      const showGeneral = (msg) => {
+        const t = form.querySelector('.ct-err-txt');
+        if (t) t.textContent = msg || 'Sorry, your brief couldn’t be sent.';
+        form.classList.add('failed');
+      };
+      Object.keys(FIELDS).forEach((k) => {
+        const input = doc.getElementById(FIELDS[k]);
+        if (input) input.addEventListener('input', () => { if (input.getAttribute('aria-invalid')) setErr(k, ''); });
+      });
       const onSubmit = (e) => {
         e.preventDefault();
         if (busy) return;
-        if (form.reportValidity && !form.reportValidity()) return;
         const fd = new FormData(form);
-        const need = fd.getAll('need').join(', ') || 'Not specified';
-        const name = (fd.get('name') || '').toString().trim();
+        const str = (k) => (fd.get(k) || '').toString().trim();
+        const need = fd.getAll('need').join(', ');
+        const name = str('name'), email = str('email'), message = str('message');
+        clearErrs();
+        form.classList.remove('failed');
+        const errs = {};
+        if (name.length < 2) errs.name = 'Please enter your name.';
+        if (!EMAIL_RE.test(email)) errs.email = 'Please enter a valid email address.';
+        if (message.length < 10) errs.message = 'Please write at least 10 characters.';
+        const firstBad = () => { const k = Object.keys(FIELDS).find((key) => errs[key]); const el = k && doc.getElementById(FIELDS[k]); if (el) el.focus(); };
+        if (Object.keys(errs).length) { Object.keys(errs).forEach((k) => setErr(k, errs[k])); firstBad(); return; }
         const lines = [
-          'Hi Timilehin,', '',
-          (fd.get('message') || '').toString().trim(), '',
-          'What I need: ' + need,
-          'Budget: ' + (fd.get('budget') || 'Not specified'),
-          'Timeline: ' + (fd.get('time') || 'Not specified'),
-          'Company: ' + ((fd.get('company') || '').toString().trim() || '—'), '',
-          name, (fd.get('email') || '').toString().trim()
+          'Hi Timilehin,', '', message, '',
+          'What I need: ' + (need || 'Not specified'),
+          'Budget: ' + (str('budget') || 'Not specified'),
+          'Timeline: ' + (str('time') || 'Not specified'),
+          'Company: ' + (str('organisation') || '—'), '', name, email
         ];
-        const subject = 'Project brief: ' + need + (name ? ' — ' + name : '');
-        const url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-        if (!FORMSPREE) {
-          form.classList.add('sent');
-          try { win.top.location.href = url; } catch (err) { win.location.href = url; }
-          return;
-        }
+        const subject = 'Project brief' + (need ? ': ' + need : '') + (name ? ' — ' + name : '');
+        const errMail = form.querySelector('.ct-err-mail');
+        if (errMail) errMail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
         const btn = form.querySelector('.ct-send');
         const label = btn ? btn.innerHTML : '';
-        const errMail = form.querySelector('.ct-err-mail');
-        if (errMail) errMail.href = url;
         busy = true;
-        form.classList.remove('failed');
+        form.setAttribute('aria-busy', 'true');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
         const payload = {
-          name: name,
-          email: (fd.get('email') || '').toString().trim(),
-          message: (fd.get('message') || '').toString().trim(),
-          need: need,
-          budget: (fd.get('budget') || 'Not specified').toString(),
-          timeline: (fd.get('time') || 'Not specified').toString(),
-          company: (fd.get('company') || '').toString().trim() || '—',
-          _subject: subject,
-          _gotcha: (fd.get('_gotcha') || '').toString()
+          name: name, email: email, message: message, topic: need,
+          budget: str('budget'), timeline: str('time'), organisation: str('organisation'),
+          company: (fd.get('company') || '').toString()
         };
-        fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-          .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); })
-          .then(() => {
-            form.reset();
-            form.classList.add('sent');
-            const ok = form.querySelector('.ct-sent');
-            if (ok && ok.focus) ok.focus();
+        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+          .then((r) => r.json().catch(() => ({ ok: false })).then((body) => ({ status: r.status, body: body || {} })))
+          .then(({ body }) => {
+            if (body.ok) {
+              form.reset();
+              form.classList.add('sent');
+              const ok = form.querySelector('.ct-sent');
+              if (ok && ok.focus) ok.focus();
+              return;
+            }
+            if (body.errors) { Object.keys(body.errors).forEach((k) => { errs[k] = body.errors[k]; setErr(k, body.errors[k]); }); firstBad(); return; }
+            showGeneral(body.error);
           })
-          .catch(() => { form.classList.add('failed'); })
-          .then(() => { busy = false; if (btn) { btn.disabled = false; btn.innerHTML = label; } });
+          .catch(() => showGeneral())
+          .then(() => { busy = false; form.removeAttribute('aria-busy'); if (btn) { btn.disabled = false; btn.innerHTML = label; } });
       };
       const dd = form.querySelector('.ct-dd');
       if (dd) {
