@@ -51,6 +51,8 @@ body{margin:0}
 @keyframes hdspin{to{transform:translateX(-50%) rotate(360deg)}}
 .hd-portrait{position:absolute;left:50%;bottom:0;height:640px;transform:translateX(-50%);display:block;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);animation:hdrise 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes hdrise{from{opacity:0;transform:translate(-50%,60px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width: 760px){.hd-hero .hd-h1{left:20px!important;right:20px!important;bottom:32px!important;font-size:clamp(34px,16vw,104px)}}
+@media (max-width: 760px){#hc-dm:checked ~ .hd .hd-portrait{-webkit-mask-image:linear-gradient(to bottom,#000 34%,rgba(0,0,0,.35) 56%,transparent 68%);mask-image:linear-gradient(to bottom,#000 34%,rgba(0,0,0,.35) 56%,transparent 68%)}#hc-dm:checked ~ .hd .hd-h1{text-shadow:0 0 28px rgba(242,242,236,.85)}}
 .hd-h1{position:relative;z-index:3;margin:0;font-weight:700;font-size:clamp(64px,10.4vw,156px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase}
 .hd-h1 .ln{display:block;overflow:hidden}.hd-h1 .ln>span{display:inline-block;animation:hdup 1s cubic-bezier(.2,.8,.2,1) both}.hd-h1 .ln:nth-child(2)>span{animation-delay:.1s}
 @keyframes hdup{from{transform:translateY(105%)}to{transform:none}}
