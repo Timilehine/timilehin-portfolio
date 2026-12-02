@@ -22,5 +22,5 @@ python3 -m http.server 8000 -d public
 
 ## Notes
 - The project-brief form on the contact page posts to Formspree (form "Portfolio brief", endpoint set in the `FORMSPREE` constant in `source/D-Contact.dc.html`). Submissions are emailed to the account inbox and listed in the Formspree dashboard. If the constant is emptied, the form falls back to opening the visitor's email app.
-- Call booking still opens the visitor's email app (`mailto:`).
+- Call booking embeds Calendly (event `https://calendly.com/olaitantimilehine1/30min`, set in the `data-url` of `.ct-cly` in `source/D-Contact.dc.html`). The widget script loads only when the "Choose a time" panel is opened.
 - To edit a page, change its `source/*.dc.html` file and rebuild. Do not edit `public/`.

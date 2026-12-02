@@ -33,26 +33,6 @@ def fix_links(h):
 DCLOGIC='''class DCLogic{constructor(){this.state={}}
 setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);if(this._render)this._render()}}'''
 
-CAL_JS='''
-  _render(){
-    const v=this.renderVals(), $=(s)=>document.querySelector(s);
-    const call=$('#call'); if(!call) return;
-    call.setAttribute('data-when',v.calWhen||'');
-    $('.cal-month').textContent=v.calMonthLabel;
-    const navs=call.querySelectorAll('.cal-head .cal-nav');
-    navs[0].disabled=v.calPrevDis; navs[1].disabled=v.calNextDis;
-    navs[0].onclick=v.calPrev; navs[1].onclick=v.calNext;
-    const grid=$('.cal-grid'); grid.textContent='';
-    v.calDays.forEach(d=>{const b=document.createElement('button');b.type='button';b.className=d.cls;b.textContent=d.n;b.disabled=!!d.off;if(d.aria)b.setAttribute('aria-label',d.aria);b.onclick=d.pick;grid.appendChild(b)});
-    call.querySelectorAll('.cal-month')[1].textContent=v.calDayLabel;
-    $('.cal-tz-v').textContent=v.calTz;
-    const times=$('.cal-times'); times.textContent=''; times.hidden=!v.calHasSlots;
-    v.calSlots.forEach(t=>{const b=document.createElement('button');b.type='button';b.className=t.cls;b.textContent=t.label;b.onclick=t.pick;times.appendChild(b)});
-    const em=$('.cal-empty'); em.hidden=!v.calNoSlots; em.textContent=v.calEmpty;
-    $('.cal-sum').textContent=v.calSummary;
-  }
-'''
-
 def convert(name,route):
     s=open(os.path.join(SRC,name+'.dc.html'),encoding='utf-8').read()
     title=re.search(r'<title>(.*?)</title>',s).group(1)
@@ -60,19 +40,7 @@ def convert(name,route):
     helmet=re.search(r'<helmet>(.*?)</helmet>',s,re.S).group(1)
     body=re.search(r'</helmet>(.*?)</x-dc>',s,re.S).group(1)
     js=re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>',s,re.S).group(1)
-    is_contact=name=='D-Contact'
-    if is_contact:
-        # replace calendar template markup with static hooks
-        a=body.index('<div class="cal-grid">'); 
-        body=re.sub(r'<div class="cal-grid"><sc-for.*?</sc-for></div>','<div class="cal-grid"></div>',body,flags=re.S)
-        body=re.sub(r'<sc-if value="\{\{calHasSlots\}\}".*?</sc-if>','<div class="cal-times" hidden></div>',body,flags=re.S)
-        body=re.sub(r'<sc-if value="\{\{calNoSlots\}\}".*?</sc-if>','<div class="cal-empty"></div>',body,flags=re.S)
-        body=body.replace('{{calTz}}','<span class="cal-tz-v"></span>')
-        body=body.replace('data-when="{{calWhen}}"','data-when=""')
-        body=body.replace(' onClick="{{calPrev}}" disabled="{{calPrevDis}}"','').replace(' onClick="{{calNext}}" disabled="{{calNextDis}}"','')
-        body=body.replace('{{calMonthLabel}}','').replace('{{calDayLabel}}','').replace('{{calSummary}}','Pick a date, then a time that suits you.')
-        assert '{{' not in body, re.findall(r'\{\{[^}]*\}\}',body)
-        js=js.replace('  renderVals() {',CAL_JS+'\n  renderVals() {')
+    assert '{{' not in body, (name, re.findall(r'\{\{[^}]*\}\}',body))
     body=fix_links(body); helmet=fix_links(helmet)
     canon=SITE+route
     desc=DESC.get(route) or ''

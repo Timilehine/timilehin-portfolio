@@ -147,31 +147,11 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 .ct-call-go i{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
 .ct-call-s:hover .ct-call-go{background:var(--ct-acc);color:var(--ct-acc-ink);border-color:var(--ct-acc)}
 .ct-call-d[open] .ct-call-go i{transform:rotate(-135deg) translateY(-2px)}
-.ct-call-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;padding:4px 22px 22px;align-items:start}
-.ct-call-side{display:grid;gap:14px;align-content:start;padding-top:6px}
-.ct-call.sent .ct-sent{display:block}
-@media (max-width: 960px){.ct-call-body{grid-template-columns:1fr}}
-.cal{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px}
-.cal-box{background:var(--ct-input);border:1px solid var(--ct-line);border-radius:calc(var(--ct-r) * .6);padding:12px;min-width:0}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin-bottom:10px}
-.cal-month{font-weight:600;font-size:15px;letter-spacing:-.01em}
-.cal-nav{width:34px;height:34px;border-radius:50%;border:1px solid var(--ct-line);background:transparent;color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.cal-nav:hover:not(:disabled){background:var(--ct-acc);color:var(--ct-acc-ink);border-color:var(--ct-acc)}.cal-nav:disabled{opacity:.3;cursor:default}
-.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
-.cal-dow span{font-size:11px;font-weight:600;color:var(--ct-mut);padding:4px 0 6px;letter-spacing:.04em}
-.cal-d{aspect-ratio:1;max-height:36px;border:0;border-radius:calc(var(--ct-r) * .45);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
-.cal-d:hover:not(:disabled){background:var(--ct-chip);transform:scale(1.06)}
-.cal-d.is-today{box-shadow:inset 0 0 0 1.5px var(--ct-acc)}
-.cal-d.is-on{background:var(--ct-acc);color:var(--ct-acc-ink);font-weight:600}
-.cal-d:disabled{opacity:.25;cursor:default}.cal-d.blank{visibility:hidden}
-.cal-tz{font-size:12px;color:var(--ct-mut);margin:-4px 0 12px}
-.cal-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:212px;overflow:auto;padding-right:4px;scrollbar-width:thin}
-.cal-t{border:1px solid var(--ct-line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12.5px;padding:8px 6px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.cal-t:hover{border-color:var(--ct-acc)}.cal-t.is-on{background:var(--ct-acc);color:var(--ct-acc-ink);border-color:var(--ct-acc);font-weight:600}
-.cal-empty{display:flex;align-items:center;justify-content:center;min-height:180px;padding:10px;text-align:center;font-size:14px;line-height:1.5;color:var(--ct-mut)}
-.cal-sum{margin:0;font-size:14px;font-weight:600;line-height:1.5}
-.ct-call.need .cal-sum{color:#C2412D}
-@media (max-width: 700px){.cal{grid-template-columns:1fr}}
+.ct-call-body{padding:4px 22px 22px}
+.ct-cly{min-width:280px;height:700px;border-radius:calc(var(--ct-r) * .6);overflow:hidden;background:var(--ct-input)}
+.ct-cly-load{display:flex;align-items:center;justify-content:center;height:100%;font-size:14px;color:var(--ct-mut)}
+.ct-cly-alt{margin:12px 0 0}.ct-cly-alt a{color:inherit;text-decoration:underline}
+@media (max-width: 700px){.ct-call-body{padding:4px 12px 12px}.ct-cly{height:1000px}}
 .ct-more{border:1px dashed var(--ct-line);border-radius:calc(var(--ct-r) * .55)}
 .ct-more>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-size:14px;font-weight:600}
 .ct-more>summary::-webkit-details-marker{display:none}.ct-more>summary em{font-style:normal;font-weight:400;color:var(--ct-mut)}
@@ -285,12 +265,12 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <div class="ct-card rv"><div class="ct-lab">Elsewhere</div><a href="https://www.behance.net/timilehine" target="_blank" rel="noopener" class="ct-link"><span>Behance</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.linkedin.com/in/timilehino" target="_blank" rel="noopener" class="ct-link"><span>LinkedIn</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://x.com/Timilehine_ft" target="_blank" rel="noopener" class="ct-link"><span>X</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.instagram.com/dr.timilehin/" target="_blank" rel="noopener" class="ct-link"><span>Instagram</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </div>
 </div>
-<form id="call" class="ct-card ct-call rv" data-when="{{calWhen}}">
+<div id="call" class="ct-card ct-call rv">
 <details class="ct-call-d">
 <summary class="ct-call-s"><span class="ct-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>Free · 15 min · Google Meet</span><span class="ct-call-st"><b>Prefer to talk it through?</b> Book a free 15-minute project call.</span><span class="ct-call-go">Choose a time <i aria-hidden="true"></i></span></summary>
-<div class="ct-call-body"><div class="cal"><div class="cal-box"><div class="cal-head"><button type="button" class="cal-nav" onClick="{{calPrev}}" disabled="{{calPrevDis}}" aria-label="Previous month">‹</button><span class="cal-month">{{calMonthLabel}}</span><button type="button" class="cal-nav" onClick="{{calNext}}" disabled="{{calNextDis}}" aria-label="Next month">›</button></div><div class="cal-dow"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="cal-grid"><sc-for list="{{calDays}}" as="d" hint-placeholder-count="35"><button type="button" class="{{d.cls}}" onClick="{{d.pick}}" disabled="{{d.off}}" aria-label="{{d.aria}}">{{d.n}}</button></sc-for></div></div><div class="cal-box"><div class="cal-head"><span class="cal-month">{{calDayLabel}}</span></div><div class="cal-tz">Times in your time zone · {{calTz}}</div><sc-if value="{{calHasSlots}}" hint-placeholder-val="{{ false }}"><div class="cal-times"><sc-for list="{{calSlots}}" as="t" hint-placeholder-count="8"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></sc-if><sc-if value="{{calNoSlots}}" hint-placeholder-val="{{ true }}"><div class="cal-empty">{{calEmpty}}</div></sc-if></div></div><div class="ct-call-side"><p class="cal-sum">{{calSummary}}</p><div class="ct-actions"><button type="submit" class="ct-send ct-callbtn">Request a call <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><span class="ct-note">I’ll confirm with a Google Meet invite.</span><div class="ct-sent" role="status">Thanks! Your email app should open with your chosen date and time.</div></div></div>
+<div class="ct-call-body"><div class="ct-cly" data-url="https://calendly.com/olaitantimilehine1/30min"><div class="ct-cly-load">Loading available times…</div></div><p class="ct-note ct-cly-alt">Calendar not loading? <a href="https://calendly.com/olaitantimilehine1/30min" target="_blank" rel="noopener">Open the booking page</a>.</p></div>
 </details>
-</form>
+</div>
 <div class="ct-block"><div class="ct-h3 rv">How it works</div><div class="ct-steps"><div class="ct-step rv"><span class="ct-n">01</span><h3>Share the brief or book a call</h3><p>Send the short brief above, or book a free 15-minute Google Meet call to talk it through.</p></div><div class="ct-step rv"><span class="ct-n">02</span><h3>Quote & plan</h3><p>I reply within minutes, then send a clear quote, a timeline and what I need from you to start.</p></div><div class="ct-step rv"><span class="ct-n">03</span><h3>Design & revisions</h3><p>I design the first concepts, then refine them with you until every page feels right.</p></div><div class="ct-step rv"><span class="ct-n">04</span><h3>Press-ready files</h3><p>You get print-ready PDFs with bleed and CMYK colour, plus packaged source files when needed.</p></div></div></div>
 <div class="ct-block"><div class="ct-h3 rv">Questions people ask</div><div class="ct-faqs rv"><details class="ct-faq" open><summary><span>Do you work with clients outside Nigeria?</span><i aria-hidden="true"></i></summary><p>Yes. Most of my clients are in the US, UK, Europe, Australia and Africa. I work remotely and keep you updated in your time zone.</p></details><details class="ct-faq"><summary><span>Can you prepare files for Amazon KDP, IngramSpark or my printer?</span><i aria-hidden="true"></i></summary><p>Yes. I set up covers and interiors to the exact specs of KDP, IngramSpark, Lulu, B&N Press or your local printer, including bleed, margins, spine width and colour profiles.</p></details><details class="ct-faq"><summary><span>What files will I receive?</span><i aria-hidden="true"></i></summary><p>Press-ready PDFs, web-ready versions where useful, and the packaged InDesign or Illustrator source files with fonts and images when the project needs them.</p></details><details class="ct-faq"><summary><span>Can you handle long or multilingual documents?</span><i aria-hidden="true"></i></summary><p>Yes. I build master pages and paragraph styles that hold up across hundreds of pages and several languages, like the seven-language Florim technical guide.</p></details><details class="ct-faq"><summary><span>How quickly will you reply?</span><i aria-hidden="true"></i></summary><p>Instantly. I typically reply within a few minutes, and WhatsApp is the fastest way to reach me.</p></details></div></div></section>
 <section class="hd-wrap" style="padding-top: 130px; padding-bottom: 40px">
@@ -436,60 +416,6 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this._hcOff) this._hcOff(); if (this._ctOff) this._ctOff(); }
 
 
-  _calVals() {
-    const st = this.state || {};
-    const now = new Date();
-    let tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
-    const pad = (n) => String(n).padStart(2, '0');
-    const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    const mo = st.calMo || 0;
-    const base = new Date(now.getFullYear(), now.getMonth() + mo, 1);
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const maxD = new Date(today.getTime() + 60 * 86400000);
-    const days = [];
-    const lead = (base.getDay() + 6) % 7;
-    for (let i = 0; i < lead; i++) days.push({ n: '', cls: 'cal-d blank', off: true, aria: '', pick: () => {} });
-    const dim = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
-    for (let d = 1; d <= dim; d++) {
-      const dt = new Date(base.getFullYear(), base.getMonth(), d);
-      const key = iso(dt);
-      const off = dt <= today || dt > maxD;
-      const on = st.calDate === key;
-      days.push({ n: String(d), off, aria: dt.toDateString(),
-        cls: 'cal-d' + (on ? ' is-on' : '') + (key === iso(today) ? ' is-today' : ''),
-        pick: () => this.setState({ calDate: key, calWhen: 0 }) });
-    }
-    const slots = [];
-    let dayLabel = 'Pick a date';
-    if (st.calDate) {
-      const [y, m, d] = st.calDate.split('-').map(Number);
-      dayLabel = new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-      for (let h = 8; h <= 22; h += 0.5) {
-        const t = new Date(y, m - 1, d, Math.floor(h), (h % 1) * 60);
-        const utc = t.getTime();
-        if (utc < now.getTime() + 2 * 3600000) continue;
-        const label = t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-        slots.push({ label, cls: 'cal-t' + (st.calWhen === utc ? ' is-on' : ''), pick: () => this.setState({ calWhen: utc }) });
-      }
-    }
-    let summary = 'Pick a date, then a time that suits you.';
-    if (st.calWhen) {
-      const t = new Date(st.calWhen);
-      const mine = t.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
-      const lagos = t.toLocaleString('en-GB', { timeZone: 'Africa/Lagos', hour: 'numeric', minute: '2-digit', hour12: true });
-      summary = tz === 'Africa/Lagos' ? 'Selected: ' + mine + ' (Lagos time)' : 'Selected: ' + mine + ' your time · ' + lagos + ' in Lagos';
-    } else if (st.calDate) summary = 'Now pick a time.';
-    return {
-      calDays: days, calSlots: slots, calHasSlots: slots.length > 0, calNoSlots: slots.length === 0,
-      calEmpty: st.calDate ? 'No times left on this day. Try another date.' : 'Choose a date to see available times.',
-      calMonthLabel: base.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
-      calPrevDis: mo <= 0, calNextDis: mo >= 2,
-      calPrev: () => this.setState({ calMo: Math.max(0, mo - 1) }), calNext: () => this.setState({ calMo: Math.min(2, mo + 1) }),
-      calDayLabel: dayLabel, calTz: (tz || 'local').replace(/_/g, ' '), calSummary: summary, calWhen: st.calWhen || ''
-    };
-  }
-
   _ctInit() {
     const doc = document, win = window, EMAIL = 'olaitantimilehine1@gmail.com';
     // Formspree endpoint for the project-brief form, e.g. 'https://formspree.io/f/abcdwxyz'.
@@ -554,35 +480,41 @@ class Component extends DCLogic {
       form.addEventListener('submit', onSubmit);
       stops.push(() => form.removeEventListener('submit', onSubmit));
     }
-    const call = doc.querySelector('.ct-call');
     const callD = doc.querySelector('.ct-call-d');
+    const cly = doc.querySelector('.ct-cly');
+    const dm = doc.getElementById('hc-dm');
+    let clyReady = null;
+    const loadCly = () => {
+      if (clyReady) return clyReady;
+      clyReady = new Promise((res, rej) => {
+        if (win.Calendly) return res();
+        const sc = doc.createElement('script');
+        sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+        sc.async = true; sc.onload = () => res(); sc.onerror = () => rej();
+        doc.head.appendChild(sc);
+      });
+      return clyReady;
+    };
+    const showCly = () => {
+      if (!cly) return;
+      loadCly().then(() => {
+        const light = !!(dm && dm.checked);
+        const q = 'hide_gdpr_banner=1&background_color=' + (light ? 'ffffff' : '141414') + '&text_color=' + (light ? '0b0b0b' : 'f4f4f0') + '&primary_color=' + (light ? '5b7a00' : 'cdf45b');
+        const base = cly.getAttribute('data-url');
+        cly.innerHTML = '';
+        win.Calendly.initInlineWidget({ url: base + (base.indexOf('?') < 0 ? '?' : '&') + q, parentElement: cly });
+      }).catch(() => { const l = cly.querySelector('.ct-cly-load'); if (l) l.textContent = 'The calendar couldn’t load. Use the booking page link below.'; });
+    };
+    let clyShown = false;
     const openCall = () => { if (callD) callD.open = true; };
+    const onToggle = () => { if (callD && callD.open && !clyShown) { clyShown = true; showCly(); } };
+    if (callD) { callD.addEventListener('toggle', onToggle); stops.push(() => callD.removeEventListener('toggle', onToggle)); }
+    const onTheme = () => { if (clyShown) showCly(); };
+    if (dm) { dm.addEventListener('change', onTheme); stops.push(() => dm.removeEventListener('change', onTheme)); }
     try { if (win.location.hash === '#call') openCall(); } catch (err) {}
     const onHashLink = (e) => { const a = e.target && e.target.closest ? e.target.closest('a[href$="#call"]') : null; if (a) openCall(); };
     doc.addEventListener('click', onHashLink, true);
     stops.push(() => doc.removeEventListener('click', onHashLink, true));
-    if (call && call.tagName === 'FORM') {
-      let tz = '';
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
-      const fmt = (d, zone) => d.toLocaleString('en-GB', { timeZone: zone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
-      const onCall = (e) => {
-        e.preventDefault();
-        const ms = Number(call.getAttribute('data-when'));
-        if (!ms) { call.classList.add('need'); return; }
-        call.classList.remove('need');
-        const d = new Date(ms);
-        let mine = '—', lagos = '—';
-        try { mine = fmt(d, tz || undefined); lagos = fmt(d, 'Africa/Lagos'); } catch (err) {}
-        const lines = ['Hi Timilehin,', '', 'I’d like to book a free 15-minute project call on Google Meet.', '',
-          'Date and time (my time): ' + mine + (tz ? ' (' + tz + ')' : ''),
-          'Lagos time: ' + lagos, '', 'About the project: '];
-        const url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Booking: 15-min project call (Google Meet) — ' + mine) + '&body=' + encodeURIComponent(lines.join('\n'));
-        call.classList.add('sent');
-        try { win.top.location.href = url; } catch (err) { win.location.href = url; }
-      };
-      call.addEventListener('submit', onCall);
-      stops.push(() => call.removeEventListener('submit', onCall));
-    }
     doc.querySelectorAll('[data-copy]').forEach((b) => {
       const onCopy = () => {
         const v = b.getAttribute('data-copy');
@@ -611,7 +543,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    return this._calVals ? this._calVals() : {};
+    return {};
   }
 }
 </script>
