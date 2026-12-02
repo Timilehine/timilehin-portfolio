@@ -76,7 +76,7 @@ body{margin:0}
 .hd-proj .row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
 .hd-proj .row b{font-family:'Sora',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em}
 .hd-proj .row small{display:block;font-size:13px;color:var(--mut);margin-top:4px;font-weight:400}
-.hd-vp{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 5px 5px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;transition:background .3s,color .3s}
+.hd-vp{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 5px 5px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:inherit;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
 .hd-vp i{width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-style:normal;transition:background .3s,color .3s}
 .hd-proj:hover .hd-vp{background:var(--lime);color:var(--ink);border-color:var(--lime)}.hd-proj:hover .hd-vp i{background:var(--ink);color:var(--lime)}
 .hd-band{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;padding:22px 0}
@@ -137,53 +137,46 @@ html.hcjs .hc-strip.pinned{overflow:visible;scroll-snap-type:none;cursor:auto;wi
 html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 @media (prefers-reduced-motion: reduce){html.hcjs .rv{opacity:1;transform:none}html.hcjs .hc-w{opacity:1}html.hcjs .hc-grow{width:100%}}
 .hd{--ct-card:var(--card);--ct-line:var(--line);--ct-chip:var(--card2);--ct-input:var(--card2);--ct-acc:var(--lime);--ct-acc-ink:var(--ink);--ct-mut:var(--mut);--ct-r:24px}.ct-h3{font-family:Sora,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(34px,4.4vw,62px)}.ct-step h3{font-family:Sora,sans-serif;font-weight:600}.ct-step:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}.ct-step:hover p,.ct-step:hover .ct-n{color:var(--ink)}.ct-step{transition:background .35s,color .35s}
-.ct-call{margin-top:16px;padding:0;overflow:hidden;background:var(--ct-hi,var(--ct-card))}
-.ct-call-d>summary{list-style:none}.ct-call-d>summary::-webkit-details-marker{display:none}
-.ct-call-s{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px;cursor:pointer}
+.ct-card.ct-call{padding:0;overflow:hidden;background:var(--ct-hi,var(--ct-card))}
+.ct-call-s{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 22px}
 .ct-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--ct-acc);color:var(--ct-acc-ink);white-space:nowrap}
 .ct-call-st{flex:1;min-width:220px;font-size:15px;color:var(--ct-mut)}.ct-call-st b{color:var(--ct-fg,inherit);font-weight:600;margin-right:4px}
 .ct-call-s .ct-call-st b{color:inherit;filter:none}
 .ct-call-go{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--ct-line);background:var(--ct-input);white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
-.ct-call-go i{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
-.ct-call-s:hover .ct-call-go{background:var(--ct-acc);color:var(--ct-acc-ink);border-color:var(--ct-acc)}
-.ct-call-d[open] .ct-call-go i{transform:rotate(-135deg) translateY(-2px)}
-.ct-call-body{padding:4px 22px 22px}
-.ct-cly{min-width:280px;height:700px;border-radius:calc(var(--ct-r) * .6);overflow:hidden;background:var(--ct-input)}
-.ct-cly-load{display:flex;align-items:center;justify-content:center;height:100%;font-size:14px;color:var(--ct-mut)}
-.ct-cly-alt{margin:12px 0 0}.ct-cly-alt a{color:inherit;text-decoration:underline}
-@media (max-width: 700px){.ct-call-body{padding:4px 12px 12px}.ct-cly{height:1000px}}
+.ct-call-go:hover,.ct-call-go:focus-visible{background:var(--ct-acc);color:var(--ct-acc-ink);border-color:var(--ct-acc)}
 .ct-more{border:1px dashed var(--ct-line);border-radius:calc(var(--ct-r) * .55)}
-.ct-more>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.ct-more>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600}
 .ct-more>summary::-webkit-details-marker{display:none}.ct-more>summary em{font-style:normal;font-weight:400;color:var(--ct-mut)}
 .ct-more>summary i{width:14px;height:14px;position:relative;flex:0 0 auto}
 .ct-more>summary i::before,.ct-more>summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .3s}
 .ct-more>summary i::after{transform:rotate(90deg)}.ct-more[open]>summary i::after{transform:rotate(0)}
-.ct-more-in{display:grid;gap:22px;padding:6px 16px 18px}
+.ct-more-in{display:grid;gap:16px;padding:4px 14px 14px}
 .ct-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.ct-main{display:grid;gap:16px;min-width:0}
 .ct-card{background:var(--ct-card);border:1px solid var(--ct-line);border-radius:var(--ct-r);padding:30px;color:inherit}
-.ct-form{display:grid;gap:26px;padding:36px}
+.ct-form{display:grid;gap:18px;padding:26px}
 .ct-set{border:0;margin:0;padding:0;min-width:0}
-.ct-q{padding:0;margin:0 0 14px;font-weight:600;font-size:15px}
-.ct-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ct-q{padding:0;margin:0 0 10px;font-weight:600;font-size:14px}
+.ct-chips{display:flex;flex-wrap:wrap;gap:6px}
 .ct-chip{position:relative}
 .ct-chip input{position:absolute;opacity:0;width:1px;height:1px}
-.ct-chip span{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border-radius:999px;border:1px solid var(--ct-line);background:var(--ct-chip);font-size:14px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.ct-chip span::before{content:"";width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;opacity:.45;transition:background .25s,opacity .25s}
+.ct-chip span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--ct-line);background:var(--ct-chip);font-size:13px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.ct-chip span::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.45;transition:background .25s,opacity .25s}
 .ct-chip input[type=checkbox]+span::before{border-radius:3px}
 .ct-chip span:hover{border-color:var(--ct-acc)}
 .ct-chip input:checked+span{background:var(--ct-acc);color:var(--ct-acc-ink);border-color:var(--ct-acc)}
 .ct-chip input:checked+span::before{background:currentColor;opacity:1}
 .ct-chip input:focus-visible+span,.ct-field input:focus-visible,.ct-field textarea:focus-visible{outline:2px solid var(--ct-acc);outline-offset:2px}
-.ct-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ct-field{display:grid;gap:8px}
-.ct-field label{font-size:13px;font-weight:600}.ct-field label em{font-weight:400;font-style:normal;color:var(--ct-mut)}
-.ct-field input,.ct-field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:inherit;background:var(--ct-input);border:1px solid var(--ct-line);border-radius:calc(var(--ct-r) * .5);padding:14px 16px;outline:none;transition:border-color .25s}
+.ct-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-field{display:grid;gap:6px}
+.ct-field label{font-size:12.5px;font-weight:600}.ct-field label em{font-weight:400;font-style:normal;color:var(--ct-mut)}
+.ct-field input,.ct-field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;color:inherit;background:var(--ct-input);border:1px solid var(--ct-line);border-radius:calc(var(--ct-r) * .45);padding:10px 13px;outline:none;transition:border-color .25s}
 .ct-field input:focus,.ct-field textarea:focus{border-color:var(--ct-acc)}
-.ct-field textarea{resize:vertical;min-height:96px}
+.ct-field textarea{resize:vertical;min-height:78px}
 .ct-field small{font-size:12px;color:var(--ct-mut)}
 .ct-field ::placeholder{color:var(--ct-mut);opacity:.75}
-.ct-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ct-send{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:15px;padding:15px 24px;border-radius:999px;border:0;background:var(--ct-acc);color:var(--ct-acc-ink);cursor:pointer;transition:transform .25s,opacity .25s}
+.ct-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ct-send{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:14px;padding:11px 20px;border-radius:999px;border:0;background:var(--ct-acc);color:var(--ct-acc-ink);cursor:pointer;transition:transform .25s,opacity .25s}
 .ct-send:hover{transform:translateY(-2px)}
 .ct-note{font-size:13px;color:var(--ct-mut)}
 .ct-sent{display:none;padding:14px 16px;border-radius:calc(var(--ct-r) * .5);background:var(--ct-chip);font-size:14px}
@@ -244,6 +237,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <p class="hd-in d1" style="margin: 30px 0 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--mut)">Books, magazines, catalogues, packaging or brand print: tell me what you’re making and I’ll get back to you instantly, typically within a few minutes.</p>
 </section>
 <section class="hd-wrap"><div id="brief" class="ct-grid">
+<div class="ct-main">
 <form class="ct-card ct-form rv " autocomplete="on">
 <fieldset class="ct-set"><legend class="ct-q">What do you need?</legend><div class="ct-chips"><label class="ct-chip"><input type="checkbox" name="need" value="Book cover"><span>Book cover</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Book interior & typesetting"><span>Book interior & typesetting</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Magazine or annual report"><span>Magazine or annual report</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Catalogue or brochure"><span>Catalogue or brochure</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Packaging & labels"><span>Packaging & labels</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Brand & stationery"><span>Brand & stationery</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Pitch deck or company profile"><span>Pitch deck or company profile</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></div></fieldset>
 <div class="ct-row2"><div class="ct-field"><label for="ct-name">Your name</label><input id="ct-name" name="name" type="text" required placeholder="Jane Doe"></div><div class="ct-field"><label for="ct-mail">Your email</label><input id="ct-mail" name="email" type="email" required placeholder="jane@company.com"></div></div>
@@ -258,6 +252,10 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <div class="ct-sent" role="status" tabindex="-1">Thanks! Your brief has been sent. I’ll get back to you by email soon.</div>
 <div class="ct-err" role="alert">Sorry, your brief couldn’t be sent. Please try again, or <a class="ct-err-mail" href="mailto:olaitantimilehine1@gmail.com">email it to me instead</a>.</div>
 </form>
+<div id="call" class="ct-card ct-call rv">
+<div class="ct-call-s"><span class="ct-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>Free · 15 min · Zoom or Google Meet</span><span class="ct-call-st"><b>Prefer to talk it through?</b> Book a free 15-minute project call.</span><a class="ct-call-go" href="https://calendly.com/olaitantimilehine1/15min" target="_blank" rel="noopener" data-cly>Choose a time <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+</div>
+</div>
 <div class="ct-side">
 <div class="ct-card rv"><div class="ct-lab">Email me directly</div><div class="ct-mail">olaitantimilehine1@gmail.com</div><div class="ct-btns"><button type="button" class="ct-mini" data-copy="olaitantimilehine1@gmail.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="c1">Copy address</span><span class="c2">Copied</span></button><a href="mailto:olaitantimilehine1@gmail.com" class="ct-mini">Email me <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
 <div class="ct-card rv"><div class="ct-lab">Prefer a quick chat?</div><a href="https://wa.me/2348104403334" target="_blank" rel="noopener" class="ct-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.3-1.3-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>WhatsApp me</a><div class="ct-small">Opens a chat in WhatsApp</div></div>
@@ -265,12 +263,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <div class="ct-card rv"><div class="ct-lab">Elsewhere</div><a href="https://www.behance.net/timilehine" target="_blank" rel="noopener" class="ct-link"><span>Behance</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.linkedin.com/in/timilehino" target="_blank" rel="noopener" class="ct-link"><span>LinkedIn</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://x.com/Timilehine_ft" target="_blank" rel="noopener" class="ct-link"><span>X</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.instagram.com/dr.timilehin/" target="_blank" rel="noopener" class="ct-link"><span>Instagram</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </div>
 </div>
-<div id="call" class="ct-card ct-call rv">
-<details class="ct-call-d">
-<summary class="ct-call-s"><span class="ct-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>Free · 15 min · Zoom or Google Meet</span><span class="ct-call-st"><b>Prefer to talk it through?</b> Book a free 15-minute project call.</span><span class="ct-call-go">Choose a time <i aria-hidden="true"></i></span></summary>
-<div class="ct-call-body"><div class="ct-cly" data-url="https://calendly.com/olaitantimilehine1/15min"><div class="ct-cly-load">Loading available times…</div></div><p class="ct-note ct-cly-alt">Calendar not loading? <a href="https://calendly.com/olaitantimilehine1/15min" target="_blank" rel="noopener">Open the booking page</a>.</p></div>
-</details>
-</div>
+
 <div class="ct-block"><div class="ct-h3 rv">How it works</div><div class="ct-steps"><div class="ct-step rv"><span class="ct-n">01</span><h3>Share the brief or book a call</h3><p>Send the short brief above, or book a free 15-minute call on Zoom or Google Meet to talk it through.</p></div><div class="ct-step rv"><span class="ct-n">02</span><h3>Quote & plan</h3><p>I reply within minutes, then send a clear quote, a timeline and what I need from you to start.</p></div><div class="ct-step rv"><span class="ct-n">03</span><h3>Design & revisions</h3><p>I design the first concepts, then refine them with you until every page feels right.</p></div><div class="ct-step rv"><span class="ct-n">04</span><h3>Press-ready files</h3><p>You get print-ready PDFs with bleed and CMYK colour, plus packaged source files when needed.</p></div></div></div>
 <div class="ct-block"><div class="ct-h3 rv">Questions people ask</div><div class="ct-faqs rv"><details class="ct-faq" open><summary><span>Do you work with clients outside Nigeria?</span><i aria-hidden="true"></i></summary><p>Yes. Most of my clients are in the US, UK, Europe, Australia and Africa. I work remotely and keep you updated in your time zone.</p></details><details class="ct-faq"><summary><span>Can you prepare files for Amazon KDP, IngramSpark or my printer?</span><i aria-hidden="true"></i></summary><p>Yes. I set up covers and interiors to the exact specs of KDP, IngramSpark, Lulu, B&N Press or your local printer, including bleed, margins, spine width and colour profiles.</p></details><details class="ct-faq"><summary><span>What files will I receive?</span><i aria-hidden="true"></i></summary><p>Press-ready PDFs, web-ready versions where useful, and the packaged InDesign or Illustrator source files with fonts and images when the project needs them.</p></details><details class="ct-faq"><summary><span>Can you handle long or multilingual documents?</span><i aria-hidden="true"></i></summary><p>Yes. I build master pages and paragraph styles that hold up across hundreds of pages and several languages, like the seven-language Florim technical guide.</p></details><details class="ct-faq"><summary><span>How quickly will you reply?</span><i aria-hidden="true"></i></summary><p>Instantly. I typically reply within a few minutes, and WhatsApp is the fastest way to reach me.</p></details></div></div></section>
 <section class="hd-wrap" style="padding-top: 130px; padding-bottom: 40px">
@@ -480,39 +473,42 @@ class Component extends DCLogic {
       form.addEventListener('submit', onSubmit);
       stops.push(() => form.removeEventListener('submit', onSubmit));
     }
-    const callD = doc.querySelector('.ct-call-d');
-    const cly = doc.querySelector('.ct-cly');
+    const clyBtn = doc.querySelector('[data-cly]');
     const dm = doc.getElementById('hc-dm');
     let clyReady = null;
     const loadCly = () => {
       if (clyReady) return clyReady;
+      const css = doc.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css';
+      doc.head.appendChild(css);
       clyReady = new Promise((res, rej) => {
         if (win.Calendly) return res();
         const sc = doc.createElement('script');
         sc.src = 'https://assets.calendly.com/assets/external/widget.js';
-        sc.async = true; sc.onload = () => res(); sc.onerror = () => rej();
+        sc.async = true; sc.onload = () => res(); sc.onerror = () => { clyReady = null; rej(); };
         doc.head.appendChild(sc);
       });
       return clyReady;
     };
-    const showCly = () => {
-      if (!cly) return;
+    const openCall = () => {
+      if (!clyBtn) return;
+      const base = clyBtn.getAttribute('href');
       loadCly().then(() => {
         const light = !!(dm && dm.checked);
         const q = 'hide_gdpr_banner=1&background_color=' + (light ? 'ffffff' : '141414') + '&text_color=' + (light ? '0b0b0b' : 'f4f4f0') + '&primary_color=' + (light ? '5b7a00' : 'cdf45b');
-        const base = cly.getAttribute('data-url');
-        cly.innerHTML = '';
-        win.Calendly.initInlineWidget({ url: base + (base.indexOf('?') < 0 ? '?' : '&') + q, parentElement: cly });
-      }).catch(() => { const l = cly.querySelector('.ct-cly-load'); if (l) l.textContent = 'The calendar couldn’t load. Use the booking page link below.'; });
+        win.Calendly.initPopupWidget({ url: base + (base.indexOf('?') < 0 ? '?' : '&') + q });
+      }).catch(() => { win.open(base, '_blank', 'noopener'); });
     };
-    let clyShown = false;
-    const openCall = () => { if (callD) callD.open = true; };
-    const onToggle = () => { if (callD && callD.open && !clyShown) { clyShown = true; showCly(); } };
-    if (callD) { callD.addEventListener('toggle', onToggle); stops.push(() => callD.removeEventListener('toggle', onToggle)); }
-    const onTheme = () => { if (clyShown) showCly(); };
-    if (dm) { dm.addEventListener('change', onTheme); stops.push(() => dm.removeEventListener('change', onTheme)); }
+    if (clyBtn) {
+      const onCly = (e) => { e.preventDefault(); openCall(); };
+      const warm = () => { loadCly().catch(() => {}); };
+      clyBtn.addEventListener('click', onCly);
+      clyBtn.addEventListener('pointerenter', warm, { once: true });
+      clyBtn.addEventListener('focus', warm, { once: true });
+      stops.push(() => { clyBtn.removeEventListener('click', onCly); clyBtn.removeEventListener('pointerenter', warm); clyBtn.removeEventListener('focus', warm); });
+    }
     try { if (win.location.hash === '#call') openCall(); } catch (err) {}
-    const onHashLink = (e) => { const a = e.target && e.target.closest ? e.target.closest('a[href$="#call"]') : null; if (a) openCall(); };
+    const onHashLink = (e) => { const a = e.target && e.target.closest ? e.target.closest('a[href$="#call"]') : null; if (a && a.pathname === win.location.pathname) { e.preventDefault(); const c = doc.getElementById('call'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); openCall(); } };
     doc.addEventListener('click', onHashLink, true);
     stops.push(() => doc.removeEventListener('click', onHashLink, true));
     doc.querySelectorAll('[data-copy]').forEach((b) => {
