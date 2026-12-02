@@ -157,6 +157,23 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 .ct-form{display:grid;gap:18px;padding:26px}
 .ct-set{border:0;margin:0;padding:0;min-width:0}
 .ct-q{padding:0;margin:0 0 10px;font-weight:600;font-size:14px}
+.ct-flab{font-size:12.5px;font-weight:600}.ct-flab em{font-weight:400;font-style:normal;color:var(--ct-mut)}
+.ct-dd{position:relative;min-width:0}
+.ct-form>*,.ct-field{min-width:0}
+.ct-dd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:14px;background:var(--ct-input);border:1px solid var(--ct-line);border-radius:calc(var(--ct-r) * .45);padding:10px 13px;user-select:none;transition:border-color .25s}
+.ct-dd>summary::-webkit-details-marker{display:none}
+.ct-dd>summary:hover,.ct-dd[open]>summary{border-color:var(--ct-acc)}
+.ct-dd>summary:focus-visible{outline:2px solid var(--ct-acc);outline-offset:2px}
+.ct-dd-val{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct-dd-val.is-ph{color:var(--ct-mut)}
+.ct-dd>summary i{flex:0 0 auto;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.ct-dd[open]>summary i{transform:rotate(-135deg) translateY(-2px)}
+.ct-dd-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;display:grid;gap:2px;max-height:320px;overflow:auto;padding:6px;background:var(--ct-card);border:1px solid var(--ct-line);border-radius:calc(var(--ct-r) * .5);box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.ct-dd-opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.ct-dd-opt:hover{background:var(--ct-chip)}
+.ct-dd .ct-dd-opt input{appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:0 0 auto;display:grid;place-content:center;width:16px;height:16px;min-width:16px;margin:0;padding:0;border:1.5px solid var(--ct-mut);border-radius:4px;background:transparent;cursor:pointer}
+.ct-dd .ct-dd-opt input:checked{background:var(--ct-acc);border-color:var(--ct-acc)}
+.ct-dd .ct-dd-opt input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--ct-acc-ink);border-bottom:2px solid var(--ct-acc-ink);transform:translateY(-1px) rotate(-45deg)}
+.ct-dd .ct-dd-opt input:focus-visible{outline:2px solid var(--ct-acc);outline-offset:2px}
 .ct-chips{display:flex;flex-wrap:wrap;gap:6px}
 .ct-chip{position:relative}
 .ct-chip input{position:absolute;opacity:0;width:1px;height:1px}
@@ -239,7 +256,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <section class="hd-wrap"><div id="brief" class="ct-grid">
 <div class="ct-main">
 <form class="ct-card ct-form rv " autocomplete="on">
-<fieldset class="ct-set"><legend class="ct-q">What do you need?</legend><div class="ct-chips"><label class="ct-chip"><input type="checkbox" name="need" value="Book cover"><span>Book cover</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Book interior & typesetting"><span>Book interior & typesetting</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Magazine or annual report"><span>Magazine or annual report</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Catalogue or brochure"><span>Catalogue or brochure</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Packaging & labels"><span>Packaging & labels</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Brand & stationery"><span>Brand & stationery</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Pitch deck or company profile"><span>Pitch deck or company profile</span></label><label class="ct-chip"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></div></fieldset>
+<div class="ct-field"><span class="ct-flab" id="ct-need-l">What do you need? <em>(choose all that apply)</em></span><details class="ct-dd"><summary aria-labelledby="ct-need-l"><span class="ct-dd-val is-ph" data-ph="Select one or more">Select one or more</span><i aria-hidden="true"></i></summary><div class="ct-dd-menu" role="group" aria-labelledby="ct-need-l"><label class="ct-dd-opt"><input type="checkbox" name="need" value="Book cover"><span>Book cover</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Book interior & typesetting"><span>Book interior & typesetting</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Magazine or annual report"><span>Magazine or annual report</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Catalogue or brochure"><span>Catalogue or brochure</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Packaging & labels"><span>Packaging & labels</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Brand & stationery"><span>Brand & stationery</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Pitch deck or company profile"><span>Pitch deck or company profile</span></label><label class="ct-dd-opt"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></div></details></div>
 <div class="ct-row2"><div class="ct-field"><label for="ct-name">Your name</label><input id="ct-name" name="name" type="text" required placeholder="Jane Doe"></div><div class="ct-field"><label for="ct-mail">Your email</label><input id="ct-mail" name="email" type="email" required placeholder="jane@company.com"></div></div>
 <div class="ct-field"><label for="ct-msg">A few words about the project</label><textarea id="ct-msg" name="message" rows="3" required placeholder="What are you making, rough size or page count, and any deadline."></textarea></div>
 <details class="ct-more"><summary><i aria-hidden="true"></i>Add budget, timeline &amp; company <em>(optional)</em></summary><div class="ct-more-in">
@@ -470,6 +487,25 @@ class Component extends DCLogic {
           .catch(() => { form.classList.add('failed'); })
           .then(() => { busy = false; if (btn) { btn.disabled = false; btn.innerHTML = label; } });
       };
+      const dd = form.querySelector('.ct-dd');
+      if (dd) {
+        const val = dd.querySelector('.ct-dd-val');
+        const boxes = Array.from(dd.querySelectorAll('input[name="need"]'));
+        const sync = () => {
+          const on = boxes.filter((b) => b.checked).map((b) => b.value);
+          val.classList.toggle('is-ph', on.length === 0);
+          val.textContent = on.length === 0 ? val.getAttribute('data-ph') : on.length <= 2 ? on.join(', ') : on[0] + ' + ' + (on.length - 1) + ' more';
+        };
+        const onDocClick = (e) => { if (dd.open && !dd.contains(e.target)) dd.open = false; };
+        const onKey = (e) => { if (e.key === 'Escape' && dd.open) { dd.open = false; const sm = dd.querySelector('summary'); if (sm) sm.focus(); } };
+        const onReset = () => setTimeout(sync, 0);
+        dd.addEventListener('change', sync);
+        dd.addEventListener('keydown', onKey);
+        doc.addEventListener('click', onDocClick);
+        form.addEventListener('reset', onReset);
+        stops.push(() => { dd.removeEventListener('change', sync); dd.removeEventListener('keydown', onKey); doc.removeEventListener('click', onDocClick); form.removeEventListener('reset', onReset); });
+        sync();
+      }
       form.addEventListener('submit', onSubmit);
       stops.push(() => form.removeEventListener('submit', onSubmit));
     }

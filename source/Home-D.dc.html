@@ -57,6 +57,8 @@ body{margin:0}
 .hd-stick{position:sticky;top:120px}
 @media (max-width: 960px){.hd-stick{position:static}}
 .hd-svcs{display:grid;gap:12px}
+.hd-touch{display:none}
+@media (hover: none){.hd-mouse{display:none}.hd-touch{display:inline}.hd-svc{cursor:pointer;-webkit-tap-highlight-color:transparent}}
 .hd-svc{display:block;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:24px 26px;transition:background .45s,color .45s,border-color .45s}
 .hd-svc .top{display:flex;align-items:center;gap:20px}
 .hd-svc .t{flex:1;font-family:'Sora',sans-serif;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;color:var(--mut);transition:color .45s}
@@ -166,7 +168,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 </section>
 <section id="services" class="hd-wrap" style="padding-top: 140px">
 <div class="hd-2" style="display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 50px; align-items: start">
-<div class="hd-stick"><h2 class="hd-big">My<br>services</h2><p style="margin: 24px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: var(--mut)">From the first sketch to the final press-ready PDF. Hover a service to see more.</p><a href="D-Services.dc.html" class="hd-pill lime" style="margin-top: 24px">See all services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<div class="hd-stick"><h2 class="hd-big">My<br>services</h2><p style="margin: 24px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: var(--mut)">From the first sketch to the final press-ready PDF. <span class="hd-mouse">Hover over</span><span class="hd-touch">Tap</span> a service to see more.</p><a href="D-Services.dc.html" class="hd-pill lime" style="margin-top: 24px">See all services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 <div class="hd-svcs"><div class="hd-svc"><div class="top"><span class="t">Book design</span><span class="n">(01)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Covers that sell from a thumbnail and interiors that read effortlessly, typeset for print and ebook.</p><img src="/_blob/4393d24bfe47b28b539dcfef35de65a8" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Editorial &amp; magazines</span><span class="n">(02)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Magazines, newsletters and annual reports on strong grids, so long reads stay inviting.</p><img src="/_blob/ce983a54126f45d4ffb02bdb695800be" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Catalogues &amp; brochures</span><span class="n">(03)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Product catalogues, price lists and brochures that make dense data easy to scan.</p><img src="/_blob/d2c16441b28303c7355a91b14826ee99" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Packaging &amp; labels</span><span class="n">(04)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Boxes, labels and sleeves that stand out on the shelf and print without surprises.</p><img src="/_blob/5a3634c5a8655736817ee56a1e387a3f" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Brand &amp; stationery</span><span class="n">(05)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Identity systems, business cards, letterheads, vouchers and pitch decks that stay consistent.</p><img src="/_blob/2492419c77bfcf17216ed2a7037ae48d" alt=""></div></div></div></div></div>
 </div>
 </section>
@@ -314,6 +316,8 @@ class Component extends DCLogic {
     };
     raf = win.requestAnimationFrame(loop);
     on(win, 'resize', sizePin);
+    // Touch screens: a click listener makes mobile Safari apply :hover on tap, so a tapped service opens.
+    doc.querySelectorAll('.hd-svc').forEach((el) => on(el, 'click', () => {}));
     if (this._ctInit) this._ctInit();
     this._hcOff = () => { win.cancelAnimationFrame(raf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-cursor-on', 'hc-pinon'); };
   }
