@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script>/* first-load rolling intro: decide before first paint; failsafe removes it */(function(){try{var d=document.documentElement;if(sessionStorage.getItem('hd-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('intro');setTimeout(function(){d.classList.remove('intro','intro-out')},4500)}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -65,6 +66,21 @@ body{margin:0}
 .hd-avpill i{width:34px;height:34px;border-radius:50%;background:var(--lime);margin-left:-6px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-style:normal}
 .hd-stick{position:sticky;top:120px}
 @media (max-width: 960px){.hd-stick{position:static}}
+.hd-intro{display:none}
+html.intro{overflow:hidden}
+html.intro .hd-intro{display:flex;position:fixed;inset:0;z-index:9999;background:#0A0A0A;color:#F4F4F0;align-items:center;justify-content:center;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+#hc-dm:checked ~ .hd-intro{background:#F2F2EC;color:#0B0B0B}
+html.intro .hd-intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#CDF45B}
+html.intro-out .hd-intro{transform:translateY(-102%)}
+.hi-roll{height:1.1em;overflow:hidden;font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(44px,9vw,120px);line-height:1.1;letter-spacing:-.04em;text-transform:uppercase;text-align:center}
+.hi-track{display:flex;flex-direction:column;animation:hiroll 1.9s cubic-bezier(.7,0,.2,1) forwards}
+.hi-track span{display:block;height:1.1em;white-space:nowrap}
+.hi-track .hi-name{color:#CDF45B;font-size:.58em;line-height:1.9}
+#hc-dm:checked ~ .hd-intro .hi-name{color:#5B7A00}
+@keyframes hiroll{0%,12%{transform:translateY(0)}18%,28%{transform:translateY(-1.1em)}34%,44%{transform:translateY(-2.2em)}50%,60%{transform:translateY(-3.3em)}66%,76%{transform:translateY(-4.4em)}84%,100%{transform:translateY(-5.5em)}}
+.hi-meta{position:absolute;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:clamp(24px,5vh,48px);display:flex;justify-content:space-between;align-items:flex-end;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.04em;opacity:.7}
+.hi-count{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;opacity:1;font-variant-numeric:tabular-nums}
+html.intro:not(.intro-out) .hd *{animation-play-state:paused!important}
 .hd-svcs{display:grid;gap:12px}
 .hd-touch{display:none}
 @media (hover: none){.hd-mouse{display:none}.hd-touch{display:inline}.hd-svc{cursor:pointer;-webkit-tap-highlight-color:transparent}}
@@ -152,6 +168,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 </style>
 </helmet>
 <input type="checkbox" id="hc-dm" data-key="hd-light" hidden>
+<div class="hd-intro" aria-hidden="true"><div class="hi-roll"><div class="hi-track"><span>Books</span><span>Magazines</span><span>Catalogues</span><span>Packaging</span><span>Brands</span><span class="hi-name">Timilehin Olaitan</span></div></div><div class="hi-meta"><span>Book, editorial &amp; print design · Lagos</span><span class="hi-count">0</span></div></div>
 <div class="hd" id="top">
 <div class="hc-prog" aria-hidden="true"></div><div class="hc-ring" aria-hidden="true"><span>View</span></div><div class="hc-dot" aria-hidden="true"></div>
 <header class="hd-nav"><div class="hd-wrap">
@@ -198,6 +215,18 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 class Component extends DCLogic {
 
   componentDidMount() {
+    (function () {
+      const d = document.documentElement;
+      if (!d.classList.contains('intro')) return;
+      const num = document.querySelector('.hi-count');
+      const t0 = performance.now(), dur = 1900;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur); if (num) num.textContent = Math.round(100 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(() => {
+        d.classList.add('intro-out');
+        setTimeout(() => { d.classList.remove('intro', 'intro-out'); try { sessionStorage.setItem('hd-intro', '1'); } catch (e) {} }, 900);
+      }, 2100);
+    })();
     const doc = document, html = doc.documentElement, win = window;
     const off = [];
     const on = (t, ev, fn, opt) => { t.addEventListener(ev, fn, opt); off.push(() => t.removeEventListener(ev, fn, opt)); };
