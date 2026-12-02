@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D · Home — Timilehin Olaitan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.hd{--bg:#0A0A0A;--fg:#F4F4F0;--mut:#9C9C96;--line:#252525;--card:#141414;--card2:#1B1B1B;--lime:#CDF45B;--limet:#CDF45B;--ink:#0A0A0A;--glow:rgba(255,255,255,.16);--red:var(--lime);background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s;overflow-x:clip}
+#hc-dm:checked ~ .hd{--bg:#F2F2EC;--fg:#0B0B0B;--mut:#5F5F59;--line:#DCDCD4;--card:#FFFFFF;--card2:#F7F7F2;--glow:rgba(0,0,0,.10);--limet:#5B7A00}
+.hd a{color:inherit;text-decoration:none}
+.hd h1,.hd h2,.hd h3,.hd .disp{font-family:'Sora','Inter',sans-serif}
+.hd-wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.hd-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hd-nav>div{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.hd-name{font-family:'Sora',sans-serif;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.hd-links{display:flex;gap:28px;font-size:14px;color:var(--mut)}.hd-links a:hover,.hd-links a.on{color:var(--fg)}
+.hd-right{display:flex;align-items:center;gap:12px}
+.hd-mode{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.hd-mode span{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--mut);transition:background .35s,color .35s}
+.hd-mode .m-dark{background:var(--lime);color:var(--ink)}
+#hc-dm:checked ~ .hd .hd-mode .m-dark{background:transparent;color:var(--mut)}
+#hc-dm:checked ~ .hd .hd-mode .m-light{background:var(--lime);color:var(--ink)}
+.hd-pill{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;padding:12px 20px;border-radius:999px;background:var(--fg);color:var(--bg)!important;transition:background .3s,color .3s}
+.hd-pill:hover{background:var(--lime);color:var(--ink)!important}
+.hd-pill.lime{background:var(--lime);color:var(--ink)!important}.hd-pill.lime:hover{background:var(--fg);color:var(--bg)!important}
+.hd-circ{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--line);color:var(--fg);transition:background .3s,color .3s,transform .3s}
+.hd-circ:hover,.hd-circ.lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.hd .hd-avail{display:inline-flex;align-items:center;gap:6px;padding:5px 5px 5px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:500}
+.hd-avail b{width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.hd-hero{position:relative;min-height:760px;overflow:hidden}
+.hd-spot{position:absolute;left:50%;top:40px;width:780px;height:780px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent 72%);pointer-events:none}
+.hd-ring{position:absolute;left:50%;top:70px;width:560px;height:560px;transform:translateX(-50%);border-radius:50%;border:1px solid var(--line);pointer-events:none;animation:hdspin 30s linear infinite}
+.hd-ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--lime)}
+@keyframes hdspin{to{transform:translateX(-50%) rotate(360deg)}}
+.hd-portrait{position:absolute;left:50%;bottom:0;height:640px;transform:translateX(-50%);display:block;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);animation:hdrise 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hdrise{from{opacity:0;transform:translate(-50%,60px)}to{opacity:1;transform:translate(-50%,0)}}
+.hd-h1{position:relative;z-index:3;margin:0;font-weight:700;font-size:clamp(64px,10.4vw,156px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase}
+.hd-h1 .ln{display:block;overflow:hidden}.hd-h1 .ln>span{display:inline-block;animation:hdup 1s cubic-bezier(.2,.8,.2,1) both}.hd-h1 .ln:nth-child(2)>span{animation-delay:.1s}
+@keyframes hdup{from{transform:translateY(105%)}to{transform:none}}
+.hd-in{animation:hdfade .9s ease both}.hd-in.d1{animation-delay:.3s}.hd-in.d2{animation-delay:.5s}
+@keyframes hdfade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hd-lime{color:var(--limet)}
+.hd-label{font-size:14px;color:var(--mut)}
+.hd-big{margin:0;font-weight:700;font-size:clamp(56px,8.4vw,128px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
+.hd-stat b{display:block;font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(32px,3vw,46px);white-space:nowrap;letter-spacing:-.04em;line-height:1}
+.hd-stat span{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+.hd-avpill{display:inline-flex;align-items:center;vertical-align:middle;gap:0;height:44px;padding:0 6px;border-radius:999px;background:var(--fg);margin-left:8px}
+.hd-avpill img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:var(--lime)}
+.hd-avpill i{width:34px;height:34px;border-radius:50%;background:var(--lime);margin-left:-6px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-style:normal}
+.hd-svcs{display:grid;gap:12px}
+.hd-svc{display:block;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:24px 26px;transition:background .45s,color .45s,border-color .45s}
+.hd-svc .top{display:flex;align-items:center;gap:20px}
+.hd-svc .t{flex:1;font-family:'Sora',sans-serif;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;color:var(--mut);transition:color .45s}
+.hd-svc .n{font-size:13px;color:var(--mut)}
+.hd-svc .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.hd-svc .more>div{overflow:hidden}
+.hd-svc .inner{display:flex;gap:24px;align-items:center;padding-top:16px}
+.hd-svc .inner p{margin:0;flex:1;max-width:520px;font-size:15px;line-height:1.6}
+.hd-svc .inner img{width:150px;height:96px;object-fit:cover;border-radius:14px;transform:rotate(-6deg)}
+.hd-svc:hover,.hd-svcs:not(:hover) .hd-svc:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.hd-svc:hover .t,.hd-svcs:not(:hover) .hd-svc:first-child .t,.hd-svc:hover .n,.hd-svcs:not(:hover) .hd-svc:first-child .n{color:var(--ink)}
+.hd-svc:hover .more,.hd-svcs:not(:hover) .hd-svc:first-child .more{grid-template-rows:1fr}
+.hd-svc:hover .hd-circ,.hd-svcs:not(:hover) .hd-svc:first-child .hd-circ{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.hd-pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hd-proj{display:block}
+.hd-proj .im{aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hd-proj .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hd-proj:hover .im img{transform:scale(1.06)}
+.hd-proj .row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.hd-proj .row b{font-family:'Sora',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em}
+.hd-proj .row small{display:block;font-size:13px;color:var(--mut);margin-top:4px;font-weight:400}
+.hd-vp{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 5px 5px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;transition:background .3s,color .3s}
+.hd-vp i{width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-style:normal;transition:background .3s,color .3s}
+.hd-proj:hover .hd-vp{background:var(--lime);color:var(--ink);border-color:var(--lime)}.hd-proj:hover .hd-vp i{background:var(--ink);color:var(--lime)}
+.hd-band{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;padding:22px 0}
+.hd-band div{display:inline-flex;animation:hdmq 28s linear infinite;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,4vw,56px);letter-spacing:-.03em;text-transform:uppercase}
+.hd-band span{margin:0 .5em}
+@keyframes hdmq{to{transform:translateX(-50%)}}
+.hd-logos{display:flex;width:max-content;align-items:center;gap:64px;animation:hdmq 50s linear infinite}
+.hd-logo{height:42px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.55;transition:opacity .3s,filter .3s}
+#hc-dm:checked ~ .hd .hd-logo{filter:grayscale(1) brightness(0);opacity:.5}
+.hd-logo:hover,#hc-dm:checked ~ .hd .hd-logo:hover{filter:none;opacity:1}
+.hd-card{background:var(--card);border:1px solid var(--line);border-radius:24px}
+.hd-row{display:grid;grid-template-columns:180px 1fr auto;gap:20px;align-items:center;padding:24px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:background .35s,color .35s,border-color .35s}
+.hd-row:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.hd-row:hover .hd-label,.hd-row:hover .p{color:var(--ink)}
+.hd-row:hover .hd-circ{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.hd-row .v{font-family:'Sora',sans-serif;font-size:clamp(22px,2.8vw,40px);letter-spacing:-.03em}
+.hd-exp{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;align-items:center;padding:22px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:background .35s,color .35s,border-color .35s}
+.hd-exp:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}.hd-exp:hover .y,.hd-exp:hover .p{color:var(--ink)}
+.hd-exp .y{font-size:14px;color:var(--mut)}.hd-exp .r{font-family:'Sora',sans-serif;font-size:19px;letter-spacing:-.02em}.hd-exp .p{font-size:14px;color:var(--mut)}
+.hd-pills{display:flex;flex-wrap:wrap;gap:10px}
+.hd-pills label{cursor:pointer;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:background .3s,color .3s}
+.hd-fil{position:absolute;opacity:0;pointer-events:none}
+.hd-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.hd-meta>div{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.hd-meta b{display:block;font-size:12px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.hd-meta span{display:block;margin-top:8px;font-size:16px}
+.hd-gal{columns:2;column-gap:20px}.hd-gal figure{margin:0 0 20px;break-inside:avoid;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hd-gal img{width:100%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.hd-gal figure:hover img{transform:scale(1.03)}
+.hd-next{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 36px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:background .4s,color .4s}
+.hd-next:hover{background:var(--lime);color:var(--ink)}.hd-next:hover .hd-label{color:var(--ink)}
+.hd-next .t{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,64px);letter-spacing:-.04em;line-height:1;text-transform:uppercase;margin-top:10px}
+.hd-next .hd-circ{width:76px;height:76px;flex:0 0 auto}.hd-next:hover .hd-circ{background:var(--ink);color:var(--lime);transform:rotate(45deg)}
+.hd-cta{position:relative;overflow:hidden;border-radius:36px;background:var(--lime);color:var(--ink);padding:90px 40px;text-align:center}
+.hd-cta h2{margin:0;font-weight:800;font-size:clamp(48px,8vw,124px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+.hd .hd-pill.ink{background:var(--ink);color:#fff!important}.hd .hd-pill.ink:hover{background:#fff;color:var(--ink)!important}
+.hd-cta .hd-pill{background:var(--ink);color:#fff!important}.hd-cta .hd-pill:hover{background:#fff;color:var(--ink)!important}
+.hc-ring span{color:var(--ink)!important}
+.hc-ring.is-link{background:color-mix(in srgb,var(--lime) 20%,transparent)}
+@media (max-width: 960px){.hd-links{display:none}.hd-2{grid-template-columns:1fr!important}.hd-pgrid{grid-template-columns:1fr}.hd-meta{grid-template-columns:1fr 1fr}.hd-gal{columns:1}.hd-row,.hd-exp{grid-template-columns:1fr}.hd-social{display:none!important}.hd-portrait{height:480px}.hd-wrap{padding:0 20px}}
+@media (prefers-reduced-motion: reduce){.hd *{animation:none!important;transition:none!important}}
+
+.hc-prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.hc-dot,.hc-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:70;opacity:0;transition:opacity .3s}
+.hc-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--red)}
+.hc-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid var(--fg);display:flex;align-items:center;justify-content:center;transition:opacity .3s,width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.hc-ring span{font-size:13px;font-weight:500;color:#fff;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s}
+html.hc-cursor-on .hc-dot,html.hc-cursor-on .hc-ring{opacity:1}
+html.hc-cursor-on,html.hc-cursor-on *{cursor:none!important}
+.hc-ring.is-link{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--red) 14%,transparent);border-color:var(--red)}
+.hc-ring.is-view{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--red);border-color:var(--red)}
+.hc-ring.is-view span{opacity:1;transform:none}
+.hc-ring.is-down{transform:scale(.85)}
+.hc-mag{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+html.hcjs .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.hcjs .rv.in{opacity:1;transform:none}
+html.hcjs .hc-w{opacity:.14}
+html.hcjs .hc-grow{width:56%;border-radius:60px}
+html.hcjs .hc-strip.pinned{overflow:visible;scroll-snap-type:none;cursor:auto;will-change:transform}
+html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
+@media (prefers-reduced-motion: reduce){html.hcjs .rv{opacity:1;transform:none}html.hcjs .hc-w{opacity:1}html.hcjs .hc-grow{width:100%}}
+</style>
+</helmet>
+<input type="checkbox" id="hc-dm" data-key="hd-light" hidden>
+<div class="hd" id="top">
+<div class="hc-prog" aria-hidden="true"></div><div class="hc-ring" aria-hidden="true"><span>View</span></div><div class="hc-dot" aria-hidden="true"></div>
+<header class="hd-nav"><div class="hd-wrap">
+<a href="Home-D.dc.html" class="hd-name">Timilehin Olaitan</a>
+<nav class="hd-links"><a href="Home-D.dc.html" class="on">Home</a><a href="D-Work.dc.html">Works</a><a href="D-About.dc.html">About</a><a href="D-Services.dc.html">Services</a><a href="D-Contact.dc.html">Contact</a></nav>
+<div class="hd-right"><label for="hc-dm" class="hd-mode" title="Switch light or dark mode"><span class="m-dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></span><span class="m-light"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></label><a href="D-Contact.dc.html" class="hd-pill">Let’s chat</a></div>
+</div></header>
+<section class="hd-hero">
+<div class="hd-spot" aria-hidden="true"></div><div class="hd-ring" aria-hidden="true"></div>
+<img src="/_blob/47d3994e9f8cdcf95232a1c981fa5019" alt="Portrait of Timilehin Olaitan" class="hd-portrait">
+<div class="hd-wrap" style="position: relative; min-height: 760px">
+<div class="hd-in" style="position: absolute; left: 40px; top: 70px; max-width: 230px; font-size: 14px; line-height: 1.6; color: var(--mut)">Specialised in book design, editorial layouts, catalogues and print-ready brand work.<div style="margin-top: 18px"><a href="mailto:olaitantimilehine1@gmail.com" class="hd-avail">I am available <b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></a></div></div>
+<div class="hd-social hd-in d1" style="position: absolute; right: 40px; top: 70px; display: flex; flex-direction: column; align-items: center; gap: 12px"><span style="font-size: 13px; color: var(--mut); margin-bottom: 4px">Social</span><a href="https://www.behance.net/timilehine" target="_blank" rel="noopener" class="hd-circ" aria-label="Behance"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.3c.9-.4 1.5-1.2 1.5-2.4C9.7 6.6 8 6 6 6H1v12h5.2c2.2 0 4.3-1 4.3-3.5 0-1.5-.7-2.7-2.3-3.2zM3.3 8h2.2c.8 0 1.6.2 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.3V8zm2.4 8H3.3v-3.3h2.5c1 0 1.7.4 1.7 1.6 0 1.2-.8 1.7-1.8 1.7zM16.9 9c-2.8 0-4.6 1.9-4.6 4.4 0 2.6 1.7 4.4 4.6 4.4 2.2 0 3.6-1 4.3-3.1h-2.2c-.2.8-1.2 1.2-2 1.2-1.5 0-2.2-.8-2.2-2.2h6.6c.1-2.6-1.4-4.7-4.5-4.7zm-2.1 3.5c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9zM15 6.6h4.6v1.2H15z"/></svg></a><a href="https://www.linkedin.com/in/timilehino" target="_blank" rel="noopener" class="hd-circ lime" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://x.com/Timilehine_ft" target="_blank" rel="noopener" class="hd-circ lime" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/dr.timilehin/" target="_blank" rel="noopener" class="hd-circ lime" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="mailto:olaitantimilehine1@gmail.com" class="hd-circ" aria-label="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="tel:+2348104403334" class="hd-circ" aria-label="Phone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+<h1 class="hd-h1" style="position: absolute; left: 40px; right: 40px; bottom: 40px"><span class="ln"><span>I’m Timilehin</span></span><span class="ln"><span>Olaitan<span class="hd-lime">.</span></span></span></h1>
+</div>
+</section>
+<section class="hd-wrap" style="padding-top: 60px">
+<div class="hd-2" style="display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 40px; align-items: start; padding-top: 40px; border-top: 1px solid var(--line)">
+<div class="rv"><div class="hd-label">About me</div><div class="disp" style="margin-top: 14px; font-size: 30px; line-height: 1.2; letter-spacing: -0.03em">Turning dense content into pages people love <span class="hd-avpill"><img src="/_blob/47d3994e9f8cdcf95232a1c981fa5019" alt=""><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></div>
+<p class="rv" style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--mut)">For 12 years I’ve designed books, magazines, catalogues and brand print for publishers, law firms, chefs and global manufacturers on five continents, always delivered as clean, press-ready files.</p>
+<div class="rv" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px"><div class="hd-stat"><b>12+</b><span>Years in print</span></div><div class="hd-stat"><b>2,000+</b><span>Projects delivered</span></div><div class="hd-stat"><b>4.9<span class="hd-lime" style="display: inline; font-size: inherit; margin: 0">★</span></b><span>Top 1% on Fiverr</span></div></div>
+</div>
+</section>
+<section id="services" class="hd-wrap" style="padding-top: 140px">
+<div class="hd-2" style="display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 50px; align-items: start">
+<div style="position: sticky; top: 120px"><h2 class="hd-big">My<br>services</h2><p style="margin: 24px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: var(--mut)">From the first sketch to the final press-ready PDF. Hover a service to see more.</p><a href="D-Services.dc.html" class="hd-pill lime" style="margin-top: 24px">See all services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<div class="hd-svcs"><div class="hd-svc"><div class="top"><span class="t">Book design</span><span class="n">(01)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Covers that sell from a thumbnail and interiors that read effortlessly, typeset for print and ebook.</p><img src="/_blob/4393d24bfe47b28b539dcfef35de65a8" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Editorial &amp; magazines</span><span class="n">(02)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Magazines, newsletters and annual reports on strong grids, so long reads stay inviting.</p><img src="/_blob/ce983a54126f45d4ffb02bdb695800be" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Catalogues &amp; brochures</span><span class="n">(03)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Product catalogues, price lists and brochures that make dense data easy to scan.</p><img src="/_blob/d2c16441b28303c7355a91b14826ee99" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Packaging &amp; labels</span><span class="n">(04)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Boxes, labels and sleeves that stand out on the shelf and print without surprises.</p><img src="/_blob/5a3634c5a8655736817ee56a1e387a3f" alt=""></div></div></div></div><div class="hd-svc"><div class="top"><span class="t">Brand &amp; stationery</span><span class="n">(05)</span><span class="hd-circ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="more"><div><div class="inner"><p>Identity systems, business cards, letterheads, vouchers and pitch decks that stay consistent.</p><img src="/_blob/2492419c77bfcf17216ed2a7037ae48d" alt=""></div></div></div></div></div>
+</div>
+</section>
+<section id="work" class="hd-wrap" style="padding-top: 140px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px"><h2 class="hd-big">Recent<br><span class="hd-lime">projects</span></h2><a href="D-Work.dc.html" class="hd-pill lime">View all works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<div class="hd-pgrid"><a href="D-Work-florim.dc.html" class="hd-proj rv "><div class="im"><img src="/_blob/4393d24bfe47b28b539dcfef35de65a8" alt="Florim Technical Guide" loading="lazy"></div><div class="row"><b>Florim Technical Guide<small>Catalogue · Italy</small></b><span class="hd-vp">View project <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></a><a href="D-Work-par-husberg.dc.html" class="hd-proj rv "><div class="im"><img src="/_blob/d2c16441b28303c7355a91b14826ee99" alt="Par Husberg Import Catalog" loading="lazy"></div><div class="row"><b>Par Husberg Import Catalog<small>Catalogue · Sweden</small></b><span class="hd-vp">View project <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></a><a href="D-Work-casa-la.dc.html" class="hd-proj rv "><div class="im"><img src="/_blob/ce983a54126f45d4ffb02bdb695800be" alt="CASA of Los Angeles" loading="lazy"></div><div class="row"><b>CASA of Los Angeles<small>Brochure · USA</small></b><span class="hd-vp">View project <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></a><a href="D-Work-love-glitters.dc.html" class="hd-proj rv "><div class="im"><img src="/_blob/2492419c77bfcf17216ed2a7037ae48d" alt="Love Glitters identity" loading="lazy"></div><div class="row"><b>Love Glitters identity<small>Brand identity</small></b><span class="hd-vp">View project <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></a><a href="D-Work-turmeric.dc.html" class="hd-proj rv "><div class="im"><img src="/_blob/0753b75f77b23c03087a0abf3ba105fa" alt="Turmeric Box &amp; Label" loading="lazy"></div><div class="row"><b>Turmeric Box &amp; Label<small>Packaging</small></b><span class="hd-vp">View project <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></a><a href="D-Work-traffic-burger.dc.html" class="hd-proj rv "><div class="im"><img src="/_blob/42d1e4ffbc462440c2e12dd6eaf48a66" alt="Traffic Burger" loading="lazy"></div><div class="row"><b>Traffic Burger<small>Packaging · Social · Motion</small></b><span class="hd-vp">View project <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div></a></div>
+</section>
+<div style="margin-top: 140px" class="hd-band"><div>Editorial <span>✦</span> Print <span>✦</span> Book design <span>✦</span> Catalogues <span>✦</span> Packaging <span>✦</span> Editorial <span>✦</span> Print <span>✦</span> Book design <span>✦</span> Catalogues <span>✦</span> Packaging <span>✦</span> Editorial <span>✦</span> Print <span>✦</span> Book design <span>✦</span> Catalogues <span>✦</span> Packaging <span>✦</span> Editorial <span>✦</span> Print <span>✦</span> Book design <span>✦</span> Catalogues <span>✦</span> Packaging <span>✦</span> Editorial <span>✦</span> Print <span>✦</span> Book design <span>✦</span> Catalogues <span>✦</span> Packaging <span>✦</span> Editorial <span>✦</span> Print <span>✦</span> Book design <span>✦</span> Catalogues <span>✦</span> Packaging <span>✦</span> </div></div>
+<section class="hd-wrap" style="padding-top: 110px"><div class="hd-label" style="text-align: center">Trusted by brands on five continents</div></section>
+<div style="overflow: hidden; padding: 30px 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)"><div class="hd-logos"><img src="/_blob/6e3dd2bbc78ae6e667e27ae7297387d9" alt="" class="hd-logo"><img src="/_blob/21ed98ab30537e9927c8bda1beb13750" alt="" class="hd-logo"><img src="/_blob/2d4f88ee8dc8d2d0c8e9416031364bab" alt="" class="hd-logo"><img src="/_blob/242af6bb59ab75067896b8e399f36b1b" alt="" class="hd-logo"><img src="/_blob/6db8c7072db1a001c73beba1fa300f8b" alt="" class="hd-logo"><img src="/_blob/4e365ab494b7b989a1ee0594688f14f9" alt="" class="hd-logo"><img src="/_blob/b5369973399a90bb96d8c621546dafca" alt="" class="hd-logo"><img src="/_blob/124be77fffb5870f8682e64b54904dec" alt="" class="hd-logo"><img src="/_blob/50b5200a086f969c9597f8cfb9305024" alt="" class="hd-logo"><img src="/_blob/e65b3204cc1c5d741d4123e4e374e034" alt="" class="hd-logo"><img src="/_blob/8db0f5c4f9c6cc740b9ca6933173ad23" alt="" class="hd-logo"><img src="/_blob/3c8d6cc88f02a11f65cf5fa358991f2f" alt="" class="hd-logo"><img src="/_blob/d6ccca2dd3fb02e317590f76d950ccae" alt="" class="hd-logo"><img src="/_blob/6e3dd2bbc78ae6e667e27ae7297387d9" alt="" class="hd-logo"><img src="/_blob/21ed98ab30537e9927c8bda1beb13750" alt="" class="hd-logo"><img src="/_blob/2d4f88ee8dc8d2d0c8e9416031364bab" alt="" class="hd-logo"><img src="/_blob/242af6bb59ab75067896b8e399f36b1b" alt="" class="hd-logo"><img src="/_blob/6db8c7072db1a001c73beba1fa300f8b" alt="" class="hd-logo"><img src="/_blob/4e365ab494b7b989a1ee0594688f14f9" alt="" class="hd-logo"><img src="/_blob/b5369973399a90bb96d8c621546dafca" alt="" class="hd-logo"><img src="/_blob/124be77fffb5870f8682e64b54904dec" alt="" class="hd-logo"><img src="/_blob/50b5200a086f969c9597f8cfb9305024" alt="" class="hd-logo"><img src="/_blob/e65b3204cc1c5d741d4123e4e374e034" alt="" class="hd-logo"><img src="/_blob/8db0f5c4f9c6cc740b9ca6933173ad23" alt="" class="hd-logo"><img src="/_blob/3c8d6cc88f02a11f65cf5fa358991f2f" alt="" class="hd-logo"><img src="/_blob/d6ccca2dd3fb02e317590f76d950ccae" alt="" class="hd-logo"></div></div>
+<section class="hd-wrap" style="padding-top: 130px; padding-bottom: 40px">
+<div class="hd-cta rv"><div style="font-size: 15px; font-weight: 500">Have a book, catalogue or brand in mind?</div><h2 style="margin-top: 18px">Let’s work<br>together</h2><div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px"><a href="D-Contact.dc.html#brief" class="hd-pill">Start a project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mut)"><span>© 2026 Timilehin Olaitan · Lagos, Nigeria</span><div style="display: flex; gap: 10px"><a href="https://www.behance.net/timilehine" target="_blank" rel="noopener" class="hd-circ" aria-label="Behance"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.3c.9-.4 1.5-1.2 1.5-2.4C9.7 6.6 8 6 6 6H1v12h5.2c2.2 0 4.3-1 4.3-3.5 0-1.5-.7-2.7-2.3-3.2zM3.3 8h2.2c.8 0 1.6.2 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.3V8zm2.4 8H3.3v-3.3h2.5c1 0 1.7.4 1.7 1.6 0 1.2-.8 1.7-1.8 1.7zM16.9 9c-2.8 0-4.6 1.9-4.6 4.4 0 2.6 1.7 4.4 4.6 4.4 2.2 0 3.6-1 4.3-3.1h-2.2c-.2.8-1.2 1.2-2 1.2-1.5 0-2.2-.8-2.2-2.2h6.6c.1-2.6-1.4-4.7-4.5-4.7zm-2.1 3.5c.1-1.1.8-1.8 2-1.8s1.8.7 1.9 1.8h-3.9zM15 6.6h4.6v1.2H15z"/></svg></a><a href="https://www.linkedin.com/in/timilehino" target="_blank" rel="noopener" class="hd-circ" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a href="https://x.com/Timilehine_ft" target="_blank" rel="noopener" class="hd-circ" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/dr.timilehin/" target="_blank" rel="noopener" class="hd-circ" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a><a href="mailto:olaitantimilehine1@gmail.com" class="hd-circ" aria-label="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div><a href="#top">Back to top ↑</a></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5316}}'>
+class Component extends DCLogic {
+
+  componentDidMount() {
+    const doc = document, html = doc.documentElement, win = window;
+    const off = [];
+    const on = (t, ev, fn, opt) => { t.addEventListener(ev, fn, opt); off.push(() => t.removeEventListener(ev, fn, opt)); };
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const reduce = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = win.matchMedia && win.matchMedia('(pointer: fine)').matches;
+    // dark mode remembered across pages
+    const dm = doc.getElementById('hc-dm');
+    if (dm) {
+      const key = dm.getAttribute('data-key') || 'hc-dark';
+      try { if (win.localStorage.getItem(key) === '1') dm.checked = true; } catch (e) {}
+      on(dm, 'change', () => { try { win.localStorage.setItem(key, dm.checked ? '1' : '0'); } catch (e) {} });
+    }
+    // custom cursor
+    const dot = doc.querySelector('.hc-dot'), ring = doc.querySelector('.hc-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    if (fine && dot && ring) {
+      html.classList.add('hc-cursor-on');
+      on(win, 'mousemove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+        const t = e.target && e.target.closest ? e.target : null;
+        const view = t && t.closest('.hc-work, .hc-wcard, .hc-grow, .hc-gal figure, .hd-proj, .hd-gal figure, .he-proj, .he-gal figure, .he-xp-img');
+        const link = t && t.closest('a, button, label, summary');
+        ring.classList.toggle('is-view', !!view);
+        ring.classList.toggle('is-link', !view && !!link);
+      });
+      on(doc, 'mouseleave', () => { html.classList.remove('hc-cursor-on'); });
+      on(doc, 'mouseenter', () => { html.classList.add('hc-cursor-on'); });
+      on(win, 'mousedown', () => ring.classList.add('is-down'));
+      on(win, 'mouseup', () => ring.classList.remove('is-down'));
+    }
+    // magnetic pills
+    if (fine && !reduce) {
+      doc.querySelectorAll('.hc-cta, .hc-btn, .hc-back, .hc-tgl, .hc-crow .ar, .hc-next .t em, .hd-pill, .hd-circ, .hd-avail, .hd-mode, .he-btn, .he-circ, .he-mode').forEach((el) => {
+        el.classList.add('hc-mag');
+        on(el, 'mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.3, dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+          el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        });
+        on(el, 'mouseleave', () => { el.style.transform = ''; });
+      });
+    }
+    // scroll features run only when the page itself scrolls (full window / play), never on a still canvas frame
+    const scrollable = () => doc.documentElement.scrollHeight > win.innerHeight + 40;
+    const motion = scrollable() && !reduce;
+    if (motion) html.classList.add('hcjs');
+    const prog = doc.querySelector('.hc-prog');
+    const reveals = Array.prototype.slice.call(doc.querySelectorAll('.rv'));
+    let io = null;
+    if (motion && 'IntersectionObserver' in win) {
+      io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px' });
+      reveals.forEach((el) => io.observe(el));
+    } else reveals.forEach((el) => el.classList.add('in'));
+    const grows = Array.prototype.slice.call(doc.querySelectorAll('.hc-grow'));
+    const stmts = Array.prototype.slice.call(doc.querySelectorAll('.hc-stmt'));
+    // pinned horizontal works strip (Home)
+    const strip = doc.querySelector('.hc-strip');
+    let pin = null;
+    if (motion && strip && win.innerWidth > 900) {
+      pin = doc.querySelector('.hc-pin');
+      if (pin) { html.classList.add('hc-pinon'); strip.classList.add('pinned'); }
+    }
+    const sizePin = () => { if (!pin) return; const st = pin.firstElementChild; pin.style.height = (strip.scrollWidth - win.innerWidth + win.innerHeight) + 'px'; if (st) st.style.top = Math.max(90, (win.innerHeight - st.offsetHeight) / 2 + 30) + 'px'; };
+    sizePin();
+    // smooth scroll (eased wheel)
+    let target = win.scrollY, cur = win.scrollY, smoothing = false;
+    if (motion && fine) {
+      smoothing = true;
+      on(win, 'wheel', (e) => {
+        if (e.ctrlKey) return;
+        if (e.target && e.target.closest && e.target.closest('video, details[open] p')) return;
+        e.preventDefault();
+        const max = doc.documentElement.scrollHeight - win.innerHeight;
+        target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 32 : 1), 0, max);
+      }, { passive: false });
+      on(win, 'scroll', () => { if (Math.abs(win.scrollY - cur) > 2) { target = cur = win.scrollY; } });
+      on(doc, 'click', (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!a) return;
+        const id = a.getAttribute('href').slice(1);
+        const el = id === 'top' ? doc.body : doc.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        target = id === 'top' ? 0 : clamp(el.getBoundingClientRect().top + win.scrollY - 90, 0, doc.documentElement.scrollHeight - win.innerHeight);
+      });
+    }
+    const vh = () => win.innerHeight;
+    const update = () => {
+      const y = win.scrollY, h = vh();
+      if (prog) { const max = doc.documentElement.scrollHeight - h; prog.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')'; }
+      if (!motion) return;
+      grows.forEach((g) => {
+        const r = g.getBoundingClientRect();
+        const p = clamp((h - r.top) / (h * 0.85), 0, 1);
+        const e2 = 1 - Math.pow(1 - p, 3);
+        g.style.width = (56 + 44 * e2) + '%';
+        g.style.borderRadius = (60 - 32 * e2) + 'px';
+        const img = g.querySelector('img'); if (img) img.style.transform = 'scale(' + (1.18 - 0.18 * e2) + ')';
+      });
+      stmts.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        const p = clamp((h * 0.85 - r.top) / (r.height + h * 0.35), 0, 1);
+        const ws = s.querySelectorAll('.hc-w'); const n = ws.length;
+        for (let i = 0; i < n; i++) ws[i].style.opacity = String(clamp(0.14 + (p * n - i) * 0.86, 0.14, 1));
+      });
+      if (pin) {
+        const r = pin.getBoundingClientRect();
+        const dist = pin.offsetHeight - h;
+        const p = dist > 0 ? clamp(-r.top / dist, 0, 1) : 0;
+        strip.style.transform = 'translate3d(' + (-p * Math.max(0, strip.scrollWidth - win.innerWidth)) + 'px,0,0)';
+      }
+    };
+    let raf = 0;
+    const loop = () => {
+      if (dot && ring) { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)' + (ring.classList.contains('is-down') ? ' scale(.85)' : ''); }
+      if (smoothing) {
+        cur += (target - cur) * 0.1;
+        if (Math.abs(target - cur) < 0.4) cur = target;
+        if (Math.abs(win.scrollY - cur) >= 0.5) win.scrollTo(0, cur);
+      }
+      update();
+      raf = win.requestAnimationFrame(loop);
+    };
+    raf = win.requestAnimationFrame(loop);
+    on(win, 'resize', sizePin);
+    if (this._ctInit) this._ctInit();
+    this._hcOff = () => { win.cancelAnimationFrame(raf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-cursor-on', 'hc-pinon'); };
+  }
+  componentWillUnmount() { if (this._hcOff) this._hcOff(); if (this._ctOff) this._ctOff(); }
+
+
+  renderVals() {
+    return this._calVals ? this._calVals() : {};
+  }
+}
+</script>
+</body>
+</html>
