@@ -22,6 +22,15 @@ body{margin:0}
 .hd-name{font-family:'Sora',sans-serif;font-weight:600;font-size:16px;letter-spacing:-.01em}
 .hd-links{display:flex;gap:28px;font-size:14px;color:var(--mut)}.hd-links a:hover,.hd-links a.on{color:var(--fg)}
 .hd-right{display:flex;align-items:center;gap:12px}
+.hd-menu{display:none}
+.hd-menu>summary{list-style:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);display:grid;place-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hd-menu>summary::-webkit-details-marker{display:none}
+.hd-menu>summary i{display:block;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .3s}
+.hd-menu[open]>summary i:first-child{transform:translateY(3.25px) rotate(45deg)}.hd-menu[open]>summary i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.hd-mlinks{position:absolute;left:20px;right:20px;top:calc(100% + 6px);display:grid;gap:2px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hd-mlinks a{padding:13px 16px;border-radius:14px;font-size:17px;font-weight:600;color:var(--mut)}.hd-mlinks a.on,.hd-mlinks a:hover{color:var(--fg);background:var(--card2)}
+@media (max-width: 960px){.hd-menu{display:block}}
+@media (max-width: 420px){.hd-right{gap:8px}.hd-right .hd-pill{display:none}}
 .hd-mode{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);cursor:pointer}
 .hd-mode span{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--mut);transition:background .35s,color .35s}
 .hd-mode .m-dark{background:var(--lime);color:var(--ink)}
@@ -148,7 +157,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 <header class="hd-nav"><div class="hd-wrap">
 <a href="Home-D.dc.html" class="hd-name">Timilehin Olaitan</a>
 <nav class="hd-links"><a href="Home-D.dc.html" class="on">Home</a><a href="D-Work.dc.html">Works</a><a href="D-About.dc.html">About</a><a href="D-Services.dc.html">Services</a><a href="D-Contact.dc.html">Contact</a></nav>
-<div class="hd-right"><label for="hc-dm" class="hd-mode" title="Switch light or dark mode"><span class="m-dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></span><span class="m-light"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></label><a href="D-Contact.dc.html" class="hd-pill">Let’s chat</a></div>
+<div class="hd-right"><label for="hc-dm" class="hd-mode" title="Switch light or dark mode"><span class="m-dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></span><span class="m-light"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></label><a href="D-Contact.dc.html" class="hd-pill">Let’s chat</a><details class="hd-menu"><summary aria-label="Menu"><i></i><i></i></summary><nav class="hd-mlinks" aria-label="Menu"><a href="Home-D.dc.html" class="on">Home</a><a href="D-Work.dc.html">Works</a><a href="D-About.dc.html">About</a><a href="D-Services.dc.html">Services</a><a href="D-Contact.dc.html">Contact</a></nav></details></div>
 </div></header>
 <section class="hd-hero">
 <div class="hd-spot" aria-hidden="true"></div><div class="hd-ring" aria-hidden="true"></div>
