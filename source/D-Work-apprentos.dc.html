@@ -121,22 +121,10 @@ body{margin:0}
 .hd-cta h2{margin:0;font-weight:800;font-size:clamp(48px,8vw,124px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
 .hd .hd-pill.ink{background:var(--ink);color:#fff!important}.hd .hd-pill.ink:hover{background:#fff;color:var(--ink)!important}
 .hd-cta .hd-pill{background:var(--ink);color:#fff!important}.hd-cta .hd-pill:hover{background:#fff;color:var(--ink)!important}
-.hc-ring span{color:var(--ink)!important}
-.hc-ring.is-link{background:color-mix(in srgb,var(--lime) 20%,transparent)}
 @media (max-width: 960px){.hd-links{display:none}.hd-2{grid-template-columns:1fr!important}.hd-pgrid{grid-template-columns:1fr}.hd-meta{grid-template-columns:1fr 1fr}.hd-gal{columns:1}.hd-row,.hd-exp{grid-template-columns:1fr}.hd-social{display:none!important}.hd-portrait{height:480px}.hd-wrap{padding:0 20px}}
 @media (prefers-reduced-motion: reduce){.hd *{animation:none!important;transition:none!important}}
 
 .hc-prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
-.hc-dot,.hc-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:70;opacity:0;transition:opacity .3s}
-.hc-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--red)}
-.hc-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid var(--fg);display:flex;align-items:center;justify-content:center;transition:opacity .3s,width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
-.hc-ring span{font-size:13px;font-weight:500;color:#fff;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s}
-html.hc-cursor-on .hc-dot,html.hc-cursor-on .hc-ring{opacity:1}
-html.hc-cursor-on,html.hc-cursor-on *{cursor:none!important}
-.hc-ring.is-link{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--red) 14%,transparent);border-color:var(--red)}
-.hc-ring.is-view{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--red);border-color:var(--red)}
-.hc-ring.is-view span{opacity:1;transform:none}
-.hc-ring.is-down{transform:scale(.85)}
 .hc-mag{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 html.hcjs .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 html.hcjs .rv.in{opacity:1;transform:none}
@@ -150,7 +138,7 @@ html.hc-pinon .hc-pin-sticky{position:sticky;top:96px;overflow:hidden}
 </helmet>
 <input type="checkbox" id="hc-dm" data-key="hd-light" hidden>
 <div class="hd" id="top">
-<div class="hc-prog" aria-hidden="true"></div><div class="hc-ring" aria-hidden="true"><span>View</span></div><div class="hc-dot" aria-hidden="true"></div>
+<div class="hc-prog" aria-hidden="true"></div>
 <header class="hd-nav"><div class="hd-wrap">
 <a href="Home-D.dc.html" class="hd-name">Timilehin Olaitan</a>
 <nav class="hd-links"><a href="Home-D.dc.html">Home</a><a href="D-Work.dc.html" class="on">Works</a><a href="D-About.dc.html">About</a><a href="D-Services.dc.html">Services</a><a href="D-Contact.dc.html">Contact</a></nav>
@@ -200,25 +188,6 @@ class Component extends DCLogic {
       const key = dm.getAttribute('data-key') || 'hc-dark';
       try { if (win.localStorage.getItem(key) === '1') dm.checked = true; } catch (e) {}
       on(dm, 'change', () => { try { win.localStorage.setItem(key, dm.checked ? '1' : '0'); } catch (e) {} });
-    }
-    // custom cursor
-    const dot = doc.querySelector('.hc-dot'), ring = doc.querySelector('.hc-ring');
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    if (fine && dot && ring) {
-      html.classList.add('hc-cursor-on');
-      on(win, 'mousemove', (e) => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-        const t = e.target && e.target.closest ? e.target : null;
-        const view = t && t.closest('.hc-work, .hc-wcard, .hc-grow, .hc-gal figure, .hd-proj, .hd-gal figure, .he-proj, .he-gal figure, .he-xp-img');
-        const link = t && t.closest('a, button, label, summary');
-        ring.classList.toggle('is-view', !!view);
-        ring.classList.toggle('is-link', !view && !!link);
-      });
-      on(doc, 'mouseleave', () => { html.classList.remove('hc-cursor-on'); });
-      on(doc, 'mouseenter', () => { html.classList.add('hc-cursor-on'); });
-      on(win, 'mousedown', () => ring.classList.add('is-down'));
-      on(win, 'mouseup', () => ring.classList.remove('is-down'));
     }
     // magnetic pills
     if (fine && !reduce) {
@@ -291,21 +260,12 @@ class Component extends DCLogic {
         strip.style.transform = 'translate3d(' + (-p * Math.max(0, strip.scrollWidth - win.innerWidth)) + 'px,0,0)';
       }
     };
-    // work only when something changes: scroll/resize for page effects, pointer movement for the cursor ring
-    let raf = 0, ringRaf = 0;
+    // work only when something changes: scroll/resize for page effects
+    let raf = 0;
     const onScroll = () => { if (!raf) raf = win.requestAnimationFrame(() => { raf = 0; update(); }); };
     on(win, 'scroll', onScroll, { passive: true });
     on(win, 'resize', onScroll);
     update();
-    if (dot && ring) {
-      const ringStep = () => {
-        rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-        ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)' + (ring.classList.contains('is-down') ? ' scale(.85)' : '');
-        ringRaf = (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) ? win.requestAnimationFrame(ringStep) : 0;
-      };
-      const kick = () => { if (!ringRaf) ringRaf = win.requestAnimationFrame(ringStep); };
-      on(win, 'mousemove', kick, { passive: true }); on(win, 'mousedown', kick); on(win, 'mouseup', kick);
-    }
     on(win, 'resize', sizePin);
     // Mobile menu: close when tapping outside it or pressing Escape.
     const menu = doc.querySelector('.hd-menu');
@@ -314,7 +274,7 @@ class Component extends DCLogic {
       on(doc, 'keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; const sm = menu.querySelector('summary'); if (sm) sm.focus(); } });
     }
     if (this._ctInit) this._ctInit();
-    this._hcOff = () => { win.cancelAnimationFrame(raf); win.cancelAnimationFrame(ringRaf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-cursor-on', 'hc-pinon'); };
+    this._hcOff = () => { win.cancelAnimationFrame(raf); off.forEach((f) => f()); if (io) io.disconnect(); html.classList.remove('hcjs', 'hc-pinon'); };
   }
   componentWillUnmount() { if (this._hcOff) this._hcOff(); if (this._ctOff) this._ctOff(); }
 
