@@ -52,6 +52,16 @@
       "source": "/work/casa-la/",
       "destination": "/work/",
       "permanent": true
+    },
+    {
+      "source": "/work/asset-protection-group",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/asset-protection-group/",
+      "destination": "/work/",
+      "permanent": true
     }
   ]
 }
