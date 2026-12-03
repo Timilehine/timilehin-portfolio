@@ -10,21 +10,19 @@ cfg=json.load(open(os.path.join(ROOT,'site.config.json')))
 SITE=cfg['siteUrl'].rstrip('/')
 EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/mp4':'mp4'}
 
-ROUTES={'Home-D':'/','D-Work':'/work/','D-About':'/about/','D-Services':'/services/','D-Contact':'/contact/'}
+ROUTES={'Home-D':'/','D-Work':'/work/','D-About':'/about/','D-Contact':'/contact/'}
 for f in glob.glob(SRC+'/D-Work-*.dc.html'):
     n=os.path.basename(f)[:-8]; ROUTES[n]='/work/'+n[len('D-Work-'):]+'/'
 DESC={
  '/':'Timilehin Olaitan: book, editorial and print designer in Lagos, Nigeria. 12 years of books, catalogues, packaging and brand print for clients on five continents.',
  '/work/':'Book, catalogue, brochure, packaging and brand identity projects by Timilehin Olaitan, for publishers, manufacturers and brands in the US, UK, Europe, Africa and the UAE.',
  '/about/':'About Timilehin Olaitan, a Lagos-based book and editorial designer with 12+ years in print and digital design, 2,000+ projects delivered and a Top 1% rating on Fiverr.',
- '/services/':'Book cover and interior design, magazines, catalogues, packaging, brand identity and pitch decks, delivered as press-ready files for print and KDP.',
  '/contact/':'Send a project brief or book a free 15-minute call on Zoom or Google Meet with Timilehin Olaitan, book, editorial and print designer.',
 }
 TITLES={
  '/':'Timilehin Olaitan — Book, Editorial & Print Designer',
  '/work/':'Portfolio: Books, Catalogues & Packaging — Timilehin Olaitan',
  '/about/':'About Timilehin Olaitan — Book & Editorial Designer',
- '/services/':'Book Design, Catalogue & Packaging Services — Timilehin Olaitan',
  '/contact/':'Contact & Book a Free Call — Timilehin Olaitan',
 }
 assets=json.load(open(os.path.join(SRC,'assets.json')))  # id -> filename
@@ -98,7 +96,7 @@ def convert(name,route):
         ld.append({'@context':'https://schema.org','@type':'WebSite','name':'Timilehin Olaitan','url':SITE+'/'})
     # share image: first jpg/png on the page (some platforms reject WebP), else the portrait
     img=re.search(r'src="(/assets/[^"]+\.(?:jpg|jpeg|png))"',body)
-    og=SITE+img.group(1) if (img and route.startswith('/work/') and route!='/work/') or (img and route in ('/work/','/services/')) else SITE+'/assets/og.jpg'
+    og=SITE+img.group(1) if (img and route.startswith('/work/') and route!='/work/') or (img and route=='/work/') else SITE+'/assets/og.jpg'
     for d in ld:
         if d.get('@type')=='CreativeWork': d['image']=og
         if d.get('image') is None: d.pop('image',None)
