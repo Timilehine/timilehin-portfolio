@@ -347,8 +347,6 @@ class Component extends DCLogic {
       const kick = () => { if (!ringRaf) ringRaf = win.requestAnimationFrame(ringStep); };
       on(win, 'mousemove', kick, { passive: true }); on(win, 'mousedown', kick); on(win, 'mouseup', kick);
     }
-    };
-    raf = win.requestAnimationFrame(loop);
     on(win, 'resize', sizePin);
     // Mobile menu: close when tapping outside it or pressing Escape.
     const menu = doc.querySelector('.hd-menu');
