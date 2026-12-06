@@ -92,7 +92,7 @@ body{margin:0}
 .hd-band div{display:inline-flex;animation:hdmq 28s linear infinite;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,4vw,56px);letter-spacing:-.03em;text-transform:uppercase}
 .hd-band span{margin:0 .5em}
 @keyframes hdmq{to{transform:translateX(-50%)}}
-.hd-logos{display:flex;width:max-content;align-items:center;gap:64px;animation:hdmq 50s linear infinite}
+.hd-logos{display:flex;width:max-content;align-items:center;gap:0;animation:hdmq 50s linear infinite}.hd-logos .hd-logo{margin-right:64px;flex:none}
 .hd-logo{height:42px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.55;transition:opacity .3s,filter .3s}
 #hc-dm:checked ~ .hd .hd-logo{filter:grayscale(1) brightness(0);opacity:.5}
 .hd-logo:hover{opacity:1}#hc-dm:checked ~ .hd .hd-logo:hover{filter:none;opacity:1}
